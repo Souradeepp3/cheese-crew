@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Echo Heist</title>
-<meta name="claude:search" content="A browser puzzle-stealth game called Echo Heist. You run a crew robbing a cheese museum in short time loops: a raccoon, a mouse who fits through holes, a strong bear, a swimming frog, a chameleon guards can't see, a laser-proof tortoise and a flying magpie. Each past run replays as a coloured echo that holds doors open or grabs cheese. Goose, owl, cat and bloodhound guards keep watch, and one-way conveyor belts carry you along. An illustrated home page leads to 32 rooms that unlock one by one, with saved best times, a try again screen and a finale. Hand-drawn SVG characters, a crimson and pink museum, keyboard or touch controls. Similar to time-clone co-op puzzle games.">
+<title>Cheese Crew</title>
+<meta name="claude:search" content="A browser puzzle-stealth game called Cheese Crew. You run a crew robbing a cheese museum in short time loops: a raccoon, a mouse who fits through holes, a strong bear, a swimming frog, a chameleon guards can't see, a laser-proof tortoise and a flying magpie. Each past run replays as a coloured past self that holds doors open or grabs cheese. Goose, owl, cat and bloodhound guards keep watch, and one-way conveyor belts carry you along. An illustrated home page leads to 32 rooms that unlock one by one, with saved best times, a try again screen and a finale. Hand-drawn SVG characters, a crimson and pink museum, keyboard or touch controls. Similar to time-clone co-op puzzle games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -86,7 +86,7 @@ kbd{font:700 14px Rubik,sans-serif;background:var(--pale);color:var(--ink);borde
 </head>
 <body>
 <div id="home">
-<section id="hero"><div><div><h1>Echo Heist</h1><p>Rob the cheese museum with the only crew you can trust: your own past selves.</p>
+<section id="hero"><div><div><h1>Cheese Crew</h1><p>Rob the cheese museum with the only crew you can trust: your own past selves.</p>
 <div class="row"><button id="play" class="go">Play</button><button class="mute" aria-pressed="false">Sound on</button></div></div>
 <svg id="poster" viewBox="0 0 700 520" role="img" aria-label="Bandit the raccoon, Pip the mouse, Mabel the bear, Lily the frog and Cleo the chameleon in front of a giant cheese, with a goose guard shining a torch"></svg></div></section>
 <section id="pick" class="band"><div><h2>Pick a room</h2><p id="tally"></p><nav id="rooms" aria-label="Rooms"></nav><button id="wipe">Erase my progress</button></div></section>
@@ -104,8 +104,8 @@ kbd{font:700 14px Rubik,sans-serif;background:var(--pale);color:var(--ink);borde
 <article><svg id="c8" viewBox="-60 -104 120 116"></svg><h3>Cleo</h3><p>The invisible one. Guards look right through her, but touching one still gives her away. Joins in room 19.</p></article>
 <article><svg id="c10" viewBox="-60 -104 120 116"></svg><h3>Otis</h3><p>The slowest of all, but no laser can hurt him, not even the double beams that never go dark. Joins in room 25.</p></article>
 <article><svg id="c11" viewBox="-60 -104 120 116"></svg><h3>Jet</h3><p>The flyer. Belts and fountains mean nothing up there, but she’s too light to press any plate. Joins in room 27.</p></article>
-<article><svg id="c2" viewBox="-70 -98 140 110"></svg><h3>Echoes, your past selves</h3><p>Save a run and it plays again beside you, holding doors and grabbing cheese. Don't bump into one.</p></article>
-<article><svg id="c3" viewBox="-60 -104 120 116"></svg><h3>Officer Honk</h3><p>Walks a beat with a torch. Guards can't see echoes, but they can see you. Never brush past one.</p></article>
+<article><svg id="c2" viewBox="-70 -98 140 110"></svg><h3>Your past selves</h3><p>Save a run and it plays again beside you, holding doors and grabbing cheese. Don't bump into one.</p></article>
+<article><svg id="c3" viewBox="-60 -104 120 116"></svg><h3>Officer Honk</h3><p>Walks a beat with a torch. Guards can’t see your past selves, but they can see you. Never brush past one.</p></article>
 <article><svg id="c6" viewBox="-60 -104 120 116"></svg><h3>Professor Hoot</h3><p>Never leaves his perch. He turns a quarter circle at a time and sees further than any goose.</p></article>
 <article><svg id="c9" viewBox="-60 -104 120 116"></svg><h3>Inspector Whiskers</h3><p>Naps for three seconds, then wakes for two and looks all around at once. Shows up in room 18.</p></article>
 <article><svg id="c12" viewBox="-60 -104 120 116"></svg><h3>Constable Biscuit</h3><p>Follows your exact footsteps, five paces behind, and stops when you stop. Double back and you’ll meet him. Shows up in room 29.</p></article>
@@ -120,7 +120,7 @@ kbd{font:700 14px Rubik,sans-serif;background:var(--pale);color:var(--ink);borde
 </div>
 <p id="say" aria-live="polite"></p>
 <div id="crew" role="group" aria-label="Who runs next" hidden></div>
-<div id="tools"><div id="slots" aria-label="Echoes"></div>
+<div id="tools"><div id="slots" aria-label="Saved runs"></div>
 <button id="rewind" class="go">Save run and rewind</button><button id="undo">Undo last run</button><button id="retry">Retry this run</button><button id="help">Hide steps</button><button id="reset">Restart room</button></div>
 </main>
 <section id="end" hidden></section>
@@ -459,7 +459,7 @@ function begin(note){
  [...els.ech,...els.geese,els.me].forEach(a=>a.fresh=1);
  const L=LEVELS[lv];$('room').textContent=`Room ${lv+1}: ${L.name}`;msg=note||L.hint;
  $('undo').disabled=!echoes.length;$('rewind').disabled=echoes.length>=L.max;
- $('slots').innerHTML=Array.from({length:L.max},(_,i)=>`<svg viewBox="${echoes[i]?FACE[echoes[i].who]:FACE.coon}" role="img" aria-label="Echo ${i+1} ${echoes[i]?CREW[echoes[i].who].name:'free'}">${echoes[i]?ART[echoes[i].who](HUE[i],1):`<circle cy="-52" r="22" fill="none" stroke="${HUE[i]}" stroke-width="4" stroke-dasharray="7 7"/>`}</svg>`).join('');
+ $('slots').innerHTML=Array.from({length:L.max},(_,i)=>`<svg viewBox="${echoes[i]?FACE[echoes[i].who]:FACE.coon}" role="img" aria-label="Saved run ${i+1} ${echoes[i]?CREW[echoes[i].who].name:'free'}">${echoes[i]?ART[echoes[i].who](HUE[i],1):`<circle cy="-52" r="22" fill="none" stroke="${HUE[i]}" stroke-width="4" stroke-dasharray="7 7"/>`}</svg>`).join('');
  const crew=crewOf(lv);$('crew').hidden=crew.length<2;
  $('crew').innerHTML=crew.map((w,i)=>`<button data-w="${w}" aria-pressed="${w===who}"><svg viewBox="${FACE[w]}" aria-hidden="true">${ART[w]()}</svg><span><b>${CREW[w].name}</b>${CREW[w].can}</span></button>`).join('');
  draw()
