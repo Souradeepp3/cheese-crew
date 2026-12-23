@@ -98,7 +98,7 @@ body:not(.calm) .hop{animation:hop .5s infinite alternate ease-in-out}@keyframes
 <li><svg id="h1" viewBox="0 0 320 150"></svg><h3>Stand on a plate</h3><p>Its door stays open only while someone is on it.</p></li>
 <li><svg id="h2" viewBox="0 0 320 150"></svg><h3>Save the run and rewind</h3><p>The clock goes back, and your past self repeats every step.</p></li>
 <li><svg id="h3" viewBox="0 0 320 150"></svg><h3>Grab the cheese, get out</h3><p>Take every cheese and reach the exit before time runs out.</p></li></ol>
-<p id="keys">Move with <kbd>arrows</kbd> or <kbd>WASD</kbd>, or drag anywhere on the room: your runner heads the way you drag and keeps going until you let go. <kbd>R</kbd> or <kbd>Space</kbd> saves the run and rewinds. <kbd>Z</kbd> undoes the last saved run. <kbd>T</kbd> retries just this run. <kbd>X</kbd> restarts the room. <kbd>P</kbd> pauses. <kbd>Esc</kbd> pauses too, and pressed again it goes home. <kbd>1</kbd> to <kbd>5</kbd> choose who runs in rooms with a crew.</p></div></section>
+<p id="keys">Move with <kbd>arrows</kbd> or <kbd>WASD</kbd>, or drag anywhere on the room: your runner heads the way you drag and keeps going until you let go. <kbd>R</kbd> or <kbd>Space</kbd> saves the run and rewinds. <kbd>Z</kbd> undoes the last saved run. <kbd>T</kbd> retries just this run. <kbd>X</kbd> restarts the room. <kbd>P</kbd> or <kbd>Esc</kbd> pauses, and pressing it again carries on. <kbd>1</kbd> to <kbd>5</kbd> choose who runs in rooms with a crew.</p></div></section>
 <section id="cast"><div>
 <h2>Who's in the museum</h2>
 <article><svg id="c1" viewBox="-60 -104 120 116"></svg><h3>Bandit</h3><p>The all-rounder. Take every cheese in the room, then get back to the exit before the clock runs out.</p></article>
@@ -142,10 +142,11 @@ const BELT={'>':[1,0],'<':[-1,0],'^':[0,-1],v:[0,1]},PUSH=5;
 // guards: a list of corners is a goose's beat, owl turns on the spot (or stares one way for good), cat naps then looks all round,
 // hound walks in the runner's own footsteps, TRAIL steps of .1 tile behind, and stops when they stop
 const TRAIL=50;
+// soft rooms are for learning: bumping into a past self does no harm
 const LEVELS=[
 {name:'The welcome mat',time:20,max:1,hint:'The door only stays open while someone stands on its plate. Stand on it, save the run, and your past self will hold the door.',map:[
 '################','#......#.......#','#......#.......#','#......#.......#','#.S....A.....L.#','#......#.......#','#......#.......#','#...a..#.......#','#......#.......#','################'],geese:[]},
-{name:'Double cheddar',time:25,max:2,hint:'Two doors in a row. Your second run can use the door your first run opened.',map:[
+{name:'Double cheddar',time:30,soft:1,max:2,hint:'Two doors in a row. Your second run can use the door your first run opened.',map:[
 '################','#..a..#....#...#','#.....#....#...#','#.....#....#.L.#','#.S...A....B...#','#.....#....#...#','#.....#..b.#...#','#.....#....#...#','#.....#....#...#','################'],geese:[]},
 {name:'Goose on duty',time:20,max:1,hint:'Officer Honk walks the same beat every loop. Wait for the tail feathers, then follow behind.',map:[
 '################','#....#.........#','#.S..#.........#','#....A..####...#','#....#..####...#','#....#..####...#','#..a.#..####.L.#','#....#.........#','#....#.........#','################'],geese:[[[7,2],[12,2],[12,7],[7,7]]]},
@@ -243,8 +244,9 @@ function ray(g,x,y,a,max){let r=0;while(r<max&&!solid(g,x+Math.cos(a)*r,y+Math.s
 function gap(g,go,side,v){
  if(Math.abs(go)<.3||Math.abs(side)>Math.abs(go)*.8)return null;
  const[p,q]=v?[g.y,g.x]:[g.x,g.y],a=Math.floor(p+Math.sign(go)*(RAD+.08))+.5;
- for(const e of[-RAD,RAD]){const c=Math.floor(q+e)+.5;if(Math.abs(c-q)<=.62&&!(v?solid(g,c,a,g.who):solid(g,a,c,g.who)))return c-q}
- return null
+ let best=null;
+ for(const e of[-1,0,1]){const c=Math.floor(q)+e+.5,d=c-q;if(Math.abs(d)<=1.15&&!(v?solid(g,c,a,g.who):solid(g,a,c,g.who))&&(best==null||Math.abs(d)<Math.abs(best)))best=d}
+ return best
 }
 function step(g,dx,dy){
  g.t++;const m=Math.hypot(dx,dy),k=CREW[g.who].speed/HZ/Math.max(1,m),b=g.who!=='bird'&&BELT[at(g,g.x,g.y)]||[0,0],vx=dx*k+b[0]*PUSH/HZ,vy=dy*k+b[1]*PUSH/HZ;
@@ -267,7 +269,7 @@ function step(g,dx,dy){
  const home=Math.hypot(g.x-g.s.x,g.y-g.s.y);
  if(g.got.size===g.loot.length&&home<.7)return'win';
  // an echo only counts once you have parted ways, so leaving the vent together is safe
- for(const[i,e]of g.echoes.entries()){const[x,y]=echoAt(e,g.t),r=Math.hypot(x-g.x,y-g.y);if(r>1.2)g.apart.add(i);else if(r<.5&&home>1.5&&g.apart.has(i))return'bump'}
+ for(const[i,e]of g.echoes.entries()){const[x,y]=echoAt(e,g.t),r=Math.hypot(x-g.x,y-g.y);if(r>1.2)g.apart.add(i);else if(!g.L.soft&&r<.5&&home>1.5&&g.apart.has(i))return'bump'}
  return g.t>=g.end?'time':ev
 }
 /*ENDSIM*/
@@ -422,6 +424,7 @@ function guide(){
  const c=helpOn()&&mode!=='won'&&mode!=='fail'?coach():{},belt=c.at&&lv>8&&nextBelt(c.at);
  let t=belt?c.text+' Take the belt under the arrow.':c.text||msg;
  if(mode==='ready'&&lv<2&&!echoes.length)t+=TOUCH?' Drag on the room to steer. Bandit keeps walking until you let go.':' Use the arrow keys, or drag on the room and Bandit walks that way until you let go.';
+ if(mode==='ready'&&lv===2)t+=' From this room on, bumping into a past self ends the run.';
  if(mode==='run'&&g.t<g.warn)t='You’re not on a plate, so this run won’t hold a door. Save again if you’re sure.';
  if(belt)c.at=belt;
  if($('say').textContent!==t)$('say').textContent=t;
@@ -478,7 +481,7 @@ function begin(note){
  $('cones').innerHTML=LEVELS[lv].geese.map(()=>'<path fill="#fff3a8" opacity=".6"/>').join('');
  [...els.ech,...els.geese,els.me].forEach(a=>a.fresh=1);
  const L=LEVELS[lv];$('room').textContent=`Room ${lv+1}: ${L.name}`;msg=note||L.hint;
- $('undo').disabled=!echoes.length;$('rewind').disabled=echoes.length>=L.max;
+ $('undo').disabled=!echoes.length;$('rewind').disabled=true;
  $('slots').innerHTML=Array.from({length:L.max},(_,i)=>`<svg viewBox="${echoes[i]?FACE[echoes[i].who]:FACE.coon}" role="img" aria-label="Saved run ${i+1} ${echoes[i]?CREW[echoes[i].who].name+(holds(echoes[i])?`, ${PLATE[holds(echoes[i])]} plate`:''):'free'}">${echoes[i]?ART[echoes[i].who](hue(echoes[i],i),1)+badge(echoes[i],pip(FACE[echoes[i].who])):`<circle cy="-52" r="22" fill="none" stroke="#ee9a9b" stroke-width="4" stroke-dasharray="7 7"/>`}</svg>`).join('');
  const crew=crewOf(lv);$('crew').hidden=crew.length<2;
  $('crew').innerHTML=crew.map((w,i)=>`<button data-w="${w}" aria-pressed="${w===who}"><svg viewBox="${FACE[w]}" aria-hidden="true">${ART[w]()}</svg><span><b>${CREW[w].name}</b>${CREW[w].can}</span></button>`).join('');
@@ -523,13 +526,14 @@ function saveRun(){echoes.push({who,rec:g.rec});beep([520],[390],[260]);begin(ec
 // worth saving: stood on a plate this runner can press, or picked up some cheese on the way
 const useful=()=>g.plates.some(p=>CREW[who].press.includes(p.c)&&Math.hypot(g.x-p.x,g.y-p.y)<.62)||g.loot.some(l=>g.rec.some(([x,y])=>Math.hypot(x-l.x,y-l.y)<.62));
 let said=0;const tell=t=>{$('live').textContent=t+((said^=1)?'\u00a0':'')};
+let held;
 function pause(){
- if(mode!=='run'||screen!=='game')return;
- mode='pause';drop();$('rewind').disabled=$('stop').disabled=true;
+ if(!['run','ready'].includes(mode)||screen!=='game')return;
+ held=mode;mode='pause';drop();$('rewind').disabled=$('stop').disabled=true;
  $('win').innerHTML=`<svg viewBox="-60 -104 120 116" aria-hidden="true">${ART[who]()}</svg><div><h2>Paused</h2><p>${(g.L.time-g.t/HZ).toFixed(1)} s left. The clock and your past selves are waiting.</p><div class="row"><button class="go" id="resume">Resume</button><button id="again">Retry this run</button><button id="quit">Home</button></div></div>`;
  $('win').hidden=false;$('again').onclick=retry;$('quit').onclick=()=>show('home');$('resume').onclick=resume;$('resume').focus({preventScroll:true})
 }
-function resume(){if(mode!=='pause')return;mode='run';$('win').hidden=true;$('stop').disabled=false;$('rewind').disabled=echoes.length>=LEVELS[lv].max;$('board').focus({preventScroll:true})}
+function resume(){if(mode!=='pause')return;mode=held;$('win').hidden=true;$('stop').disabled=false;$('rewind').disabled=mode==='ready'||echoes.length>=LEVELS[lv].max;$('board').focus({preventScroll:true})}
 function rewind(){
  if(mode!=='run'||echoes.length>=LEVELS[lv].max)return;
  if(useful()||g.t<g.warn)return saveRun();
@@ -578,8 +582,7 @@ const keys=new Set,DIR={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],Ar
 function drop(){keys.clear();stick=null;vec=[0,0];$('pad').hidden=true}
 addEventListener('keydown',e=>{
  if(screen!=='game'||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.code==='Escape')return mode==='run'?pause():show('home');
- if(e.code==='KeyP'&&!e.repeat)return mode==='pause'?resume():pause();
+ if(e.code==='Escape'||e.code==='KeyP'){if(e.repeat)return;return mode==='pause'?resume():mode==='run'||mode==='ready'?pause():e.code==='Escape'&&show('home')}
  if(mode==='fail'&&!e.repeat&&['Enter','Space'].includes(e.code)&&e.target.tagName!=='BUTTON'){e.preventDefault();return again()}
  if(DIR[e.code]){if(!e.repeat)keys.add(e.code);e.preventDefault()}
  else if(e.repeat)return;
@@ -596,7 +599,7 @@ B.onpointermove=e=>{if(!stick)return;const x=e.clientX-stick[0],y=e.clientY-stic
  if(Math.abs(vec[1])<.31&&vec[0])vec=[Math.sign(x),0];else if(Math.abs(vec[0])<.31&&vec[1])vec=[0,Math.sign(y)];
  if(m>50)stick=[e.clientX-x/m*50,e.clientY-y/m*50];padAt()};
 B.onpointerup=B.onpointercancel=()=>{stick=null;vec=[0,0];pad.hidden=true};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')pause()});
 $('stop').onclick=pause;
 const calmUI=()=>{document.body.classList.toggle('calm',calm);$('calm').textContent=calm?'Motion off':'Motion on';$('calm').setAttribute('aria-pressed',calm)};calmUI();
 $('calm').onclick=()=>{calm=!calm;calmUI();save()};
@@ -609,7 +612,7 @@ $('rooms').onclick=e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i
 function tick(){
  if(screen!=='game'||mode==='won'||mode==='fail'||mode==='pause')return;
  let[x,y]=vec;for(const k of keys){x+=DIR[k][0];y+=DIR[k][1]}x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));
- if(mode==='ready'){if(!x&&!y)return;mode='run'}
+ if(mode==='ready'){if(!x&&!y)return;mode='run';$('rewind').disabled=echoes.length>=LEVELS[lv].max}
  const old=g.open,was=old.size,ev=step(g,x,y),left=g.end-g.t;
  for(const c of'abch')if(g.open.has(c)!==old.has(c))tell(`${PLATE[c]} door ${old.has(c)?'shut':'open'}`);
  if(left===10*HZ||left===5*HZ)tell(`${left/HZ} seconds left`);

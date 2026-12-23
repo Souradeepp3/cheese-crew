@@ -16,7 +16,6 @@ Open `index.html` in a browser. The whole game is in that one file, with nothing
 | Z | Undo the last saved run |
 | T | Retry the run |
 | X | Restart the room |
-| P | Pause |
-| Esc | Pause, then home |
+| P or Esc | Pause and resume |
 
 Best times are saved in the browser you play in.
