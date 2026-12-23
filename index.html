@@ -10,11 +10,11 @@
 :root{color-scheme:dark;--wine:#4a0f22;--deep:#340817;--rose:#ee9a9b;--pale:#ffe4df;--cheese:#ffd23f;--ink:#2b0713}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--wine);color:var(--pale);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-main{width:min(100% - 32px,max(330px,calc((100svh - var(--rest,236px))*1.6)),1120px);margin:auto;padding-block:16px 28px}
+main{width:min(100% - 32px,max(330px,calc((100svh - var(--rest,258px))*1.6)),1120px);margin:auto;padding-block:16px 28px}
 header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 header h1{flex:1;font-size:clamp(18px,3.4vw,30px)}
 h1,h2,h3{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-main:has(#crew:not([hidden])){--rest:306px}
+main:has(#crew:not([hidden])){--rest:328px}
 #crew{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 #crew button{display:flex;align-items:center;gap:10px;padding:4px 16px 4px 6px;text-align:left}
 #crew svg{width:48px;height:48px;flex:none}
@@ -23,7 +23,11 @@ main:has(#crew:not([hidden])){--rest:306px}
 #crew button[aria-pressed=true]{background:var(--rose);color:var(--ink)}
 button{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:#6d1a35;color:var(--pale);cursor:pointer}
 button:hover:not(:disabled){background:#842543}
-button:disabled{opacity:.45;cursor:default}
+button:disabled{background:transparent;color:#d9a3ad;box-shadow:inset 0 0 0 2px #6d1a35;cursor:default}
+#stop{flex:none;width:44px;padding:0;display:grid;place-items:center}
+#pad{position:fixed;z-index:5;width:112px;height:112px;margin:-56px;border-radius:50%;border:4px solid #fff;background:#2b071355;pointer-events:none}
+#pad i{position:absolute;inset:30px;border-radius:50%;background:#fff}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 button:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
 #hero{position:relative;overflow:hidden;background:var(--wine)}
 #hero::after{content:"";position:absolute;inset:auto 0 0;height:min(74px,6.2vw);background:var(--rose)}
@@ -60,7 +64,7 @@ button:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
 #track{flex:1;height:12px;border-radius:6px;background:var(--deep);overflow:hidden}
 #bar{height:100%;background:var(--cheese);transform-origin:left}
 #stage{position:relative;border-radius:14px;overflow:hidden;background:var(--deep);box-shadow:0 0 0 6px var(--deep)}
-#board{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#board{outline:0;display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 #say{min-height:3em;margin:14px 0 8px;font-size:18px;font-weight:500}
 .nudge{outline:4px solid #fff;outline-offset:3px}
 #tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -81,20 +85,20 @@ button:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
 kbd{font:700 14px Rubik,sans-serif;background:var(--pale);color:var(--ink);border-radius:5px;padding:2px 7px}
 @media(max-width:620px){#hero>div{grid-template-columns:minmax(0,1fr);gap:0}#hero::after{height:10vw}#hero .row{padding-bottom:4px}#hero p{font-size:17px;margin:10px 0 16px}#rooms{grid-template-columns:repeat(2,minmax(0,1fr))}#rooms button{padding:8px;gap:8px}#rooms b{font-size:21px}#how ol{grid-template-columns:minmax(0,1fr)}#win svg{max-width:24%}#win p{margin:4px 0 8px;font-size:15px;line-height:1.3}#win button{padding:8px 11px;font-size:15px}#tools button{padding:8px 11px;font-size:15px}#crew{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr)}#crew button{flex-direction:column;gap:2px;padding:6px 4px;text-align:center}#crew span{font-size:13px}#crew:has(:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}#cast>div{grid-template-columns:minmax(0,1fr)}#cast svg{height:180px}}
 @media(min-width:621px) and (max-width:900px){#rooms{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(prefers-reduced-motion:no-preference){.hop{animation:hop .5s infinite alternate ease-in-out}@keyframes hop{to{transform:translateY(-9px)}}.roll{animation:roll .42s infinite linear}@keyframes roll{to{transform:translateX(32px)}}}
+body:not(.calm) .hop{animation:hop .5s infinite alternate ease-in-out}@keyframes hop{to{transform:translateY(-9px)}}body:not(.calm) .roll{animation:roll .42s infinite linear}@keyframes roll{to{transform:translateX(32px)}}
 </style>
 </head>
 <body>
 <div id="home">
 <section id="hero"><div><div><h1>Cheese Crew</h1><p>Rob the cheese museum with the only crew you can trust: your own past selves.</p>
-<div class="row"><button id="play" class="go">Play</button><button class="mute" aria-pressed="false">Sound on</button></div></div>
+<div class="row"><button id="play" class="go">Play</button><button class="mute" aria-pressed="false">Sound on</button><button id="calm">Motion on</button></div></div>
 <svg id="poster" viewBox="0 0 700 520" role="img" aria-label="Bandit the raccoon, Pip the mouse, Mabel the bear, Lily the frog and Cleo the chameleon in front of a giant cheese, with a goose guard shining a torch"></svg></div></section>
 <section id="pick" class="band"><div><h2>Pick a room</h2><p id="tally"></p><nav id="rooms" aria-label="Rooms"></nav><button id="wipe">Erase my progress</button></div></section>
 <section id="how" class="band"><div><h2>How a heist works</h2><ol>
 <li><svg id="h1" viewBox="0 0 320 150"></svg><h3>Stand on a plate</h3><p>Its door stays open only while someone is on it.</p></li>
 <li><svg id="h2" viewBox="0 0 320 150"></svg><h3>Save the run and rewind</h3><p>The clock goes back, and your past self repeats every step.</p></li>
 <li><svg id="h3" viewBox="0 0 320 150"></svg><h3>Grab the cheese, get out</h3><p>Take every cheese and reach the exit before time runs out.</p></li></ol>
-<p id="keys">Move with <kbd>arrows</kbd> or <kbd>WASD</kbd>, or drag anywhere on the room. <kbd>R</kbd> or <kbd>Space</kbd> saves the run and rewinds. <kbd>Z</kbd> undoes the last saved run. <kbd>T</kbd> retries just this run. <kbd>X</kbd> restarts the room. <kbd>Esc</kbd> goes home. <kbd>1</kbd> to <kbd>5</kbd> choose who runs in rooms with a crew.</p></div></section>
+<p id="keys">Move with <kbd>arrows</kbd> or <kbd>WASD</kbd>, or drag anywhere on the room: your runner heads the way you drag and keeps going until you let go. <kbd>R</kbd> or <kbd>Space</kbd> saves the run and rewinds. <kbd>Z</kbd> undoes the last saved run. <kbd>T</kbd> retries just this run. <kbd>X</kbd> restarts the room. <kbd>P</kbd> pauses. <kbd>Esc</kbd> pauses too, and pressed again it goes home. <kbd>1</kbd> to <kbd>5</kbd> choose who runs in rooms with a crew.</p></div></section>
 <section id="cast"><div>
 <h2>Who's in the museum</h2>
 <article><svg id="c1" viewBox="-60 -104 120 116"></svg><h3>Bandit</h3><p>The all-rounder. Take every cheese in the room, then get back to the exit before the clock runs out.</p></article>
@@ -113,12 +117,12 @@ kbd{font:700 14px Rubik,sans-serif;background:var(--pale);color:var(--ink);borde
 </div>
 <main id="game" hidden>
 <header><button id="back">Home</button><h1 id="room"></h1><button class="mute" aria-pressed="false">Sound on</button></header>
-<div id="clock"><div id="track"><div id="bar"></div></div><b id="secs"></b></div>
+<div id="clock"><div id="track"><div id="bar"></div></div><b id="secs"></b><button id="stop" aria-label="Pause"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 2h5v16H3ZM12 2h5v16h-5Z" fill="currentColor"/></svg></button></div>
 <div id="stage">
-<svg id="board" viewBox="0 0 1024 640" role="img" aria-label="Museum room seen from above"><g id="floor"></g><g id="things"></g><g id="cones"></g><g id="actors"></g><g id="fx" pointer-events="none"><g id="arrow" visibility="hidden"><g class="hop"><path d="M-11-62h22v26h17L0-6-28-36h17Z" fill="#fff" stroke="#2b0713" stroke-width="5" stroke-linejoin="round"/></g></g></g></svg>
+<svg id="board" tabindex="-1" viewBox="0 0 1024 640" role="img" aria-label="Museum room seen from above"><g id="floor"></g><g id="things"></g><g id="cones"></g><g id="actors"></g><g id="fx" pointer-events="none"><g id="arrow" visibility="hidden"><g class="hop"><path d="M-11-62h22v26h17L0-6-28-36h17Z" fill="#fff" stroke="#2b0713" stroke-width="5" stroke-linejoin="round"/></g></g></g></svg>
 <div id="win" hidden></div>
 </div>
-<p id="say" aria-live="polite"></p>
+<p id="say" aria-live="polite"></p><p id="live" aria-live="polite"></p><div id="pad" hidden><i></i></div>
 <div id="crew" role="group" aria-label="Who runs next" hidden></div>
 <div id="tools"><div id="slots" aria-label="Saved runs"></div>
 <button id="rewind" class="go">Save run and rewind</button><button id="undo">Undo last run</button><button id="retry">Retry this run</button><button id="help">Hide steps</button><button id="reset">Restart room</button></div>
@@ -141,7 +145,7 @@ const TRAIL=50;
 const LEVELS=[
 {name:'The welcome mat',time:20,max:1,hint:'The door only stays open while someone stands on its plate. Stand on it, save the run, and your past self will hold the door.',map:[
 '################','#......#.......#','#......#.......#','#......#.......#','#.S....A.....L.#','#......#.......#','#......#.......#','#...a..#.......#','#......#.......#','################'],geese:[]},
-{name:'Double cheddar',time:20,max:2,hint:'Two doors in a row. Your second run can use the door your first run opened.',map:[
+{name:'Double cheddar',time:25,max:2,hint:'Two doors in a row. Your second run can use the door your first run opened.',map:[
 '################','#..a..#....#...#','#.....#....#...#','#.....#....#.L.#','#.S...A....B...#','#.....#....#...#','#.....#..b.#...#','#.....#....#...#','#.....#....#...#','################'],geese:[]},
 {name:'Goose on duty',time:20,max:1,hint:'Officer Honk walks the same beat every loop. Wait for the tail feathers, then follow behind.',map:[
 '################','#....#.........#','#.S..#.........#','#....A..####...#','#....#..####...#','#....#..####...#','#..a.#..####.L.#','#....#.........#','#....#.........#','################'],geese:[[[7,2],[12,2],[12,7],[7,7]]]},
@@ -235,10 +239,19 @@ const hits=(g,x,y)=>[[-1,-1],[1,-1],[-1,1],[1,1]].some(([a,b])=>{const X=x+a*RAD
  // a door that shuts on you lets you walk out
  return'#mw'.includes(at(g,X,Y))||!(Math.abs(Math.floor(X)+.5-g.x)<.5+RAD-.001&&Math.abs(Math.floor(Y)+.5-g.y)<.5+RAD-.001)});
 function ray(g,x,y,a,max){let r=0;while(r<max&&!solid(g,x+Math.cos(a)*r,y+Math.sin(a)*r))r+=.08;return Math.min(r,max)}
+// walking into a wall just beside an opening: how far to shuffle sideways to fit through it
+function gap(g,go,side,v){
+ if(Math.abs(go)<.3||Math.abs(side)>Math.abs(go)*.8)return null;
+ const[p,q]=v?[g.y,g.x]:[g.x,g.y],a=Math.floor(p+Math.sign(go)*(RAD+.08))+.5;
+ for(const e of[-RAD,RAD]){const c=Math.floor(q+e)+.5;if(Math.abs(c-q)<=.62&&!(v?solid(g,c,a,g.who):solid(g,a,c,g.who)))return c-q}
+ return null
+}
 function step(g,dx,dy){
  g.t++;const m=Math.hypot(dx,dy),k=CREW[g.who].speed/HZ/Math.max(1,m),b=g.who!=='bird'&&BELT[at(g,g.x,g.y)]||[0,0],vx=dx*k+b[0]*PUSH/HZ,vy=dy*k+b[1]*PUSH/HZ;
- if(!hits(g,g.x+vx,g.y))g.x+=vx;
- if(!hits(g,g.x,g.y+vy))g.y+=vy;
+ const X=!hits(g,g.x+vx,g.y),slip=X?null:gap(g,dx,dy,0),y=slip==null?vy:Math.max(-k,Math.min(k,slip))+b[1]*PUSH/HZ;
+ if(X)g.x+=vx;
+ if(!hits(g,g.x,g.y+y))g.y+=y;
+ else{const d=gap(g,dy,dx,1);if(d!=null&&!hits(g,g.x+Math.max(-k,Math.min(k,d)),g.y))g.x+=Math.max(-k,Math.min(k,d))}
  {const[a,b]=g.trail.at(-1);if(Math.hypot(g.x-a,g.y-b)>=.1)g.trail=[...g.trail,[g.x,g.y]].slice(-TRAIL)}
  g.rec.push([+g.x.toFixed(3),+g.y.toFixed(3)]);
  const all=[[g.x,g.y,g.who],...g.echoes.map(e=>[...echoAt(e,g.t),e.who])];
@@ -259,7 +272,7 @@ function step(g,dx,dy){
 }
 /*ENDSIM*/
 
-const $=i=>document.getElementById(i),T=64,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),T=64,TOUCH=matchMedia('(pointer:coarse)').matches;
 const HUE=['#ff8a3d','#c6f04d','#4d7dff'],DOOR={a:'#36d1dc',b:'#ffd23f',c:'#fff4f0',h:'#b9a0ff'};
 const SHAPE={a:'<circle r="9"/>',b:'<path d="M0-10 10 8H-10Z"/>',c:'<path d="M-8-8H8V8H-8Z"/>',h:'<path d="M-7-6H7L12 10H-12Z"/><circle cy="-9" r="4"/>'};
 
@@ -394,10 +407,10 @@ function coach(){
  const done=([,k])=>echoes.some(e=>Array.isArray(k)?k.every(i=>e.rec.some(q=>near(q,g.loot[i]))):CREW[e.who].press.includes(k)&&near(e.rec[e.rec.length-1],plate(k)));
  const todo=plan.filter(x=>!done(x)),swap=w=>({text:`Choose ${CREW[w].name} below.`,who:w});
  if(todo.length>LEVELS[lv].max-echoes.length)return{text:'That saved run isn’t helping. Press “Undo last run” and try it again.',btn:'undo'};
- if(todo.length){const[w,k]=todo[0];
+ if(todo.length){const[w,k]=todo.find(([w,k])=>w===who&&!Array.isArray(k)&&near(me,plate(k)))||todo[0];
   if(who!==w)return swap(w);
   if(Array.isArray(k)){const i=k.find(i=>!g.got.has(i));return i==null?{text:'Good. Press “Save run and rewind”. Your past self will grab those again for you.',btn:'rewind'}:{text:'Grab the two cheeses on the left. You don’t need to come back.',at:g.loot[i]}}
-  if(near(me,plate(k),.5))return{text:`The ${PLATE[k]} door is open, but it shuts if you step off. Stay here and press “Save run and rewind”.`,btn:'rewind'};
+  if(near(me,plate(k)))return{text:`The ${PLATE[k]} door is open, but it shuts if you step off. Stay here and press “Save run and rewind”.`,btn:'rewind'};
   return{text:`${CREW[w].name}: walk onto the ${PLATE[k]} plate. It opens the ${PLATE[k]} door.`,at:plate(k)}}
  if(who!==last)return swap(last);
  const i=g.loot.findIndex((_,i)=>!g.got.has(i)&&!(lv===3&&[0,2].includes(i)));
@@ -406,7 +419,10 @@ function coach(){
 }
 const helped={},helpOn=()=>helped[lv]??[0,1,6,7,9,10,11,15,17,18,24,26,28].includes(lv);let msg='';
 function guide(){
- const c=helpOn()&&mode!=='won'&&mode!=='fail'?coach():{},belt=c.at&&lv>8&&nextBelt(c.at),t=belt?c.text+' Take the belt under the arrow.':c.text||msg;
+ const c=helpOn()&&mode!=='won'&&mode!=='fail'?coach():{},belt=c.at&&lv>8&&nextBelt(c.at);
+ let t=belt?c.text+' Take the belt under the arrow.':c.text||msg;
+ if(mode==='ready'&&lv<2&&!echoes.length)t+=TOUCH?' Drag on the room to steer. Bandit keeps walking until you let go.':' Use the arrow keys, or drag on the room and Bandit walks that way until you let go.';
+ if(mode==='run'&&g.t<g.warn)t='You’re not on a plate, so this run won’t hold a door. Save again if you’re sure.';
  if(belt)c.at=belt;
  if($('say').textContent!==t)$('say').textContent=t;
  $('arrow').setAttribute('visibility',c.at?'visible':'hidden');
@@ -419,8 +435,8 @@ $('c2').innerHTML=`<g transform="translate(-34 0) scale(.72)">${coon(HUE[0],1)}<
 $('c3').innerHTML=duck();$('c4').innerHTML=mouse();$('c5').innerHTML=bear();$('c6').innerHTML=owl();$('c7').innerHTML=frog();$('c8').innerHTML=cham();$('c9').innerHTML=cat();$('c10').innerHTML=tort();$('c11').innerHTML=bird();$('c12').innerHTML=hound();
 
 let store={};try{store=JSON.parse(localStorage.echoHeist||'{}')}catch{}
-const best=store.best||{};let quiet=!!store.quiet,lv=0,echoes=[],g,mode='ready',els,who='coon';
-const save=()=>{try{localStorage.echoHeist=JSON.stringify({best,quiet})}catch{}};
+const best=store.best||{};let quiet=!!store.quiet,calm=store.calm??matchMedia('(prefers-reduced-motion:reduce)').matches,lv=0,echoes=[],g,mode='ready',els,who='coon';
+const save=()=>{try{localStorage.echoHeist=JSON.stringify({best,quiet,calm})}catch{}};
 const locked=i=>best[i]==null&&i>openTo(); // every room before it must be cracked first
 const crewOf=i=>LEVELS[i].crew||['coon'];
 const openTo=()=>{let n=0;while(best[n]!=null&&n<LEVELS.length-1)n++;return n};
@@ -449,17 +465,21 @@ function buildRoom(){
  $('floor').innerHTML=h;$('things').innerHTML=th;
  $('board').setAttribute('aria-label',`Room ${lv+1}, ${LEVELS[lv].name}, seen from above`)
 }
+// a past self wears the colour and shape of the plate it ends up holding
+const holds=e=>{const[x,y]=e.rec.at(-1);return g.plates.find(p=>CREW[e.who].press.includes(p.c)&&Math.hypot(x-p.x,y-p.y)<.62)?.c};
+const pip=f=>{const[x,y,w,h]=f.split(' ').map(Number);return`translate(${x+w*.5} ${y+h*.82}) scale(${w/85})`};
+const hue=(e,i)=>DOOR[holds(e)]||HUE[i],badge=(e,at)=>{const c=holds(e);return c?`<g transform="${at}"><circle r="17" fill="#2b0713"/><g fill="${DOOR[c]}">${SHAPE[c]}</g></g>`:''};
 function mk(html){const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.innerHTML=html;const q=s=>e.querySelector(s);return{e,l1:q('.l1'),l2:q('.l2'),bod:q('.bod'),x:0,y:0,face:1,ph:0}}
 function begin(note){
- if(!crewOf(lv).includes(who))who=crewOf(lv)[0];g=newRun(lv,echoes,who);mode='ready';$('win').hidden=true;
- els={ech:echoes.map((e,i)=>mk(ART[e.who](HUE[i],1))),geese:LEVELS[lv].geese.map(p=>mk(p.owl?owl():p.cat?cat():p.hound?hound():duck())),me:mk(ART[who]())};
+ if(!crewOf(lv).includes(who))who=crewOf(lv)[0];g=newRun(lv,echoes,who);mode='ready';$('win').hidden=true;drop();$('stop').disabled=false;if(screen==='game')$('board').focus({preventScroll:true});
+ els={ech:echoes.map((e,i)=>mk(ART[e.who](hue(e,i),1)+badge(e,'translate(0 -112)'))),geese:LEVELS[lv].geese.map(p=>mk(p.owl?owl():p.cat?cat():p.hound?hound():duck())),me:mk(ART[who]())};
  els.ech.forEach(a=>a.e.setAttribute('opacity','.78'));
  $('actors').replaceChildren(...[...els.ech,...els.geese,els.me].map(a=>a.e));
  $('cones').innerHTML=LEVELS[lv].geese.map(()=>'<path fill="#fff3a8" opacity=".6"/>').join('');
  [...els.ech,...els.geese,els.me].forEach(a=>a.fresh=1);
  const L=LEVELS[lv];$('room').textContent=`Room ${lv+1}: ${L.name}`;msg=note||L.hint;
  $('undo').disabled=!echoes.length;$('rewind').disabled=echoes.length>=L.max;
- $('slots').innerHTML=Array.from({length:L.max},(_,i)=>`<svg viewBox="${echoes[i]?FACE[echoes[i].who]:FACE.coon}" role="img" aria-label="Saved run ${i+1} ${echoes[i]?CREW[echoes[i].who].name:'free'}">${echoes[i]?ART[echoes[i].who](HUE[i],1):`<circle cy="-52" r="22" fill="none" stroke="${HUE[i]}" stroke-width="4" stroke-dasharray="7 7"/>`}</svg>`).join('');
+ $('slots').innerHTML=Array.from({length:L.max},(_,i)=>`<svg viewBox="${echoes[i]?FACE[echoes[i].who]:FACE.coon}" role="img" aria-label="Saved run ${i+1} ${echoes[i]?CREW[echoes[i].who].name+(holds(echoes[i])?`, ${PLATE[holds(echoes[i])]} plate`:''):'free'}">${echoes[i]?ART[echoes[i].who](hue(echoes[i],i),1)+badge(echoes[i],pip(FACE[echoes[i].who])):`<circle cy="-52" r="22" fill="none" stroke="#ee9a9b" stroke-width="4" stroke-dasharray="7 7"/>`}</svg>`).join('');
  const crew=crewOf(lv);$('crew').hidden=crew.length<2;
  $('crew').innerHTML=crew.map((w,i)=>`<button data-w="${w}" aria-pressed="${w===who}"><svg viewBox="${FACE[w]}" aria-hidden="true">${ART[w]()}</svg><span><b>${CREW[w].name}</b>${CREW[w].can}</span></button>`).join('');
  draw()
@@ -493,31 +513,43 @@ function draw(){
 }
 // caught, zapped or late: say why, and let the player choose what next
 function fail(title,text,art,late){
- mode='fail';const more=late&&echoes.length<LEVELS[lv].max;
+ mode='fail';$('stop').disabled=true;const more=late&&echoes.length<LEVELS[lv].max&&useful();tell(title+' '+text);
  $('win').innerHTML=`<svg viewBox="-60 -104 120 116" aria-hidden="true">${art}</svg><div><h2>${title}</h2><p>${text}</p><div class="row"><button class="go" id="again">Try again</button>${more?'<button id="keep">Save this run</button>':''}${echoes.length?'<button id="drop">Undo last run</button>':''}<button id="quit">Home</button></div></div>`;
  $('win').hidden=false;$('again').onclick=again;$('quit').onclick=()=>show('home');if(more)$('keep').onclick=saveRun;if(echoes.length)$('drop').onclick=undo;
  $('rewind').disabled=$('undo').disabled=true;$('again').focus({preventScroll:true});msg=echoes.length?'Your saved runs are safe.':''
 }
 const again=()=>begin(echoes.length?'Try again. The runs you saved are safe.':'');
 function saveRun(){echoes.push({who,rec:g.rec});beep([520],[390],[260]);begin(echoes.length<LEVELS[lv].max?'Run saved. Your past self will repeat it every time.':'Last run saved. Now make your getaway.')}
-function rewind(){
- if(mode==='run'&&echoes.length<LEVELS[lv].max)saveRun()
+// worth saving: stood on a plate this runner can press, or picked up some cheese on the way
+const useful=()=>g.plates.some(p=>CREW[who].press.includes(p.c)&&Math.hypot(g.x-p.x,g.y-p.y)<.62)||g.loot.some(l=>g.rec.some(([x,y])=>Math.hypot(x-l.x,y-l.y)<.62));
+let said=0;const tell=t=>{$('live').textContent=t+((said^=1)?'\u00a0':'')};
+function pause(){
+ if(mode!=='run'||screen!=='game')return;
+ mode='pause';drop();$('rewind').disabled=$('stop').disabled=true;
+ $('win').innerHTML=`<svg viewBox="-60 -104 120 116" aria-hidden="true">${ART[who]()}</svg><div><h2>Paused</h2><p>${(g.L.time-g.t/HZ).toFixed(1)} s left. The clock and your past selves are waiting.</p><div class="row"><button class="go" id="resume">Resume</button><button id="again">Retry this run</button><button id="quit">Home</button></div></div>`;
+ $('win').hidden=false;$('again').onclick=retry;$('quit').onclick=()=>show('home');$('resume').onclick=resume;$('resume').focus({preventScroll:true})
 }
-function retry(){if(mode==='run'||mode==='fail'){beep([300]);begin('Same run, from the top. Saved runs are safe.')}}
+function resume(){if(mode!=='pause')return;mode='run';$('win').hidden=true;$('stop').disabled=false;$('rewind').disabled=echoes.length>=LEVELS[lv].max;$('board').focus({preventScroll:true})}
+function rewind(){
+ if(mode!=='run'||echoes.length>=LEVELS[lv].max)return;
+ if(useful()||g.t<g.warn)return saveRun();
+ g.warn=g.t+240;beep([200]);guide()
+}
+function retry(){if(['run','fail','pause'].includes(mode)){beep([300]);begin('Same run, from the top. Saved runs are safe.')}}
 function undo(){if(echoes.length&&mode!=='won'){echoes.pop();beep([200]);begin('Last run removed.')}}
 function finish(){
- mode='won';const s=(g.t/HZ).toFixed(1),old=best[lv],rec=old==null||+s<old;if(rec)best[lv]=+s;save();beep([523],[659],[784],[1046,.3]);
+ mode='won';$('stop').disabled=true;drop();const s=(g.t/HZ).toFixed(1),old=best[lv],rec=old==null||+s<old;if(rec)best[lv]=+s;save();beep([523],[659],[784],[1046,.3]);
  const left=LEVELS.findIndex((_,i)=>best[i]==null),last=lv===LEVELS.length-1||locked(lv+1),all=left<0;
  const go=lv===LEVELS.length-1&&all?['See the finale',()=>show('end')]:last?[`Go to room ${left+1}`,()=>load(left)]:['Next room',()=>load(lv+1)];
  $('win').innerHTML=`<svg viewBox="-50 -100 100 112" aria-hidden="true"><g class="hop">${ART[who]()}<g transform="translate(20 -20) scale(.7)">${cheese()}</g></g></svg><div><h2>Clean getaway!</h2><p>Out in ${s} s${rec?old!=null?', a new best':'':`. Best is ${best[lv]} s`}.${last&&!all?' An earlier room still needs cracking.':''}</p><div class="row"><button class="go" id="next">${go[0]}</button><button id="again">Play again</button><button id="quit">Home</button></div></div>`;
  $('win').hidden=false;$('next').onclick=go[1];$('again').onclick=()=>load(lv);$('quit').onclick=()=>show('home');$('next').focus({preventScroll:true});
- $('rewind').disabled=$('undo').disabled=true;guide();$('say').textContent='Every cheese taken.'
+ $('rewind').disabled=$('undo').disabled=true;guide();$('say').textContent='Every cheese taken.';tell(`Room cleared in ${s} seconds`)
 }
 /* Screens: home, game, end */
 let screen='home';
 const total=()=>LEVELS.reduce((s,_,i)=>s+(best[i]||0),0).toFixed(1),done=()=>LEVELS.filter((_,i)=>best[i]!=null).length;
 function show(to){
- screen=to;for(const i of['home','game','end'])$(i).hidden=i!==to;keys.clear();stick=null;vec=[0,0];scrollTo(0,0);
+ screen=to;for(const i of['home','game','end'])$(i).hidden=i!==to;drop();scrollTo(0,0);
  if(to==='home')home();
  if(to==='end'){$('end').innerHTML=`<svg viewBox="0 0 700 380" aria-hidden="true"><ellipse cx="350" cy="340" rx="330" ry="34" fill="#eeb21c"/>${[[240,250,3],[460,250,3],[350,170,4],[130,310,2.4],[570,310,2.4]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})">${cheese()}</g>`).join('')}<g class="hop"><g transform="translate(200 345) scale(1.9)">${bear()}</g></g><g class="hop" style="animation-delay:.2s"><g transform="translate(360 352) scale(2)">${coon()}</g></g><g class="hop" style="animation-delay:.35s"><g transform="translate(480 352) scale(1.8)">${mouse()}</g></g><g class="hop" style="animation-delay:.1s"><g transform="translate(75 350) scale(1.8)">${cham()}</g></g><g class="hop" style="animation-delay:.4s"><g transform="translate(350 128) scale(1.35)">${bird()}</g></g><g class="hop" style="animation-delay:.15s"><g transform="translate(270 374) scale(1.25)">${tort()}</g></g><g class="hop" style="animation-delay:.27s"><g transform="translate(610 350) scale(1.8)">${frog()}</g></g></svg><h1>Museum emptied!</h1><p>All ${LEVELS.length} rooms robbed. Your best runs add up to ${total()} seconds.</p><div class="row"><button class="go" id="replay">Play again from room 1</button><button id="out">Home</button></div>`;
   $('replay').onclick=()=>load(0);$('out').onclick=()=>show('home');$('replay').focus({preventScroll:true});beep([523],[659],[784],[1046],[784],[1046,.5])}
@@ -542,20 +574,32 @@ $('back').onclick=()=>show('home');
  $('h2').innerHTML=dr(1)+pl(90,DOOR.a,SHAPE.a)+at(90,116,1.1,coon(HUE[0],1))+at(165,138,1.1,coon());
  $('h3').innerHTML=dr(1)+pl(60,DOOR.a,SHAPE.a)+at(60,116,1.1,coon(HUE[0],1))+at(272,138,1.1,coon())+at(300,112,.7,cheese())}
 const keys=new Set,DIR={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]};let stick=null,vec=[0,0];
+// forget anything still held, so a new run waits for a fresh key press or drag
+function drop(){keys.clear();stick=null;vec=[0,0];$('pad').hidden=true}
 addEventListener('keydown',e=>{
  if(screen!=='game'||e.ctrlKey||e.metaKey||e.altKey)return;
- if(e.code==='Escape')return show('home');
+ if(e.code==='Escape')return mode==='run'?pause():show('home');
+ if(e.code==='KeyP'&&!e.repeat)return mode==='pause'?resume():pause();
  if(mode==='fail'&&!e.repeat&&['Enter','Space'].includes(e.code)&&e.target.tagName!=='BUTTON'){e.preventDefault();return again()}
- if(DIR[e.code]){keys.add(e.code);e.preventDefault()}
+ if(DIR[e.code]){if(!e.repeat)keys.add(e.code);e.preventDefault()}
  else if(e.repeat)return;
  else if(e.code==='KeyR'||(e.code==='Space'&&e.target.tagName!=='BUTTON')){e.preventDefault();rewind()}
  else if(/^Digit[1-5]$/.test(e.code))pick(crewOf(lv)[e.code[5]-1]);
  else if(e.code==='KeyZ')undo();else if(e.code==='KeyT')retry();else if(e.code==='KeyX')load(lv)});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
 const B=$('board');
-B.onpointerdown=e=>{stick=[e.clientX,e.clientY];vec=[0,0];B.setPointerCapture(e.pointerId)};
-B.onpointermove=e=>{if(!stick)return;const x=e.clientX-stick[0],y=e.clientY-stick[1],m=Math.hypot(x,y);vec=m>10?[x/m,y/m]:[0,0];if(m>50)stick=[e.clientX-x/m*50,e.clientY-y/m*50]};
-B.onpointerup=B.onpointercancel=()=>{stick=null;vec=[0,0]};
+const pad=$('pad'),padAt=()=>{pad.hidden=false;pad.style.left=stick[0]+'px';pad.style.top=stick[1]+'px';pad.firstChild.style.transform=`translate(${vec[0]*34}px,${vec[1]*34}px)`};
+B.onpointerdown=e=>{if(mode==='pause')return;stick=[e.clientX,e.clientY];vec=[0,0];B.setPointerCapture(e.pointerId);padAt()};
+B.onpointermove=e=>{if(!stick)return;const x=e.clientX-stick[0],y=e.clientY-stick[1],m=Math.hypot(x,y);
+ vec=m>12?[x/m,y/m]:[0,0];
+ // nearly straight counts as straight
+ if(Math.abs(vec[1])<.31&&vec[0])vec=[Math.sign(x),0];else if(Math.abs(vec[0])<.31&&vec[1])vec=[0,Math.sign(y)];
+ if(m>50)stick=[e.clientX-x/m*50,e.clientY-y/m*50];padAt()};
+B.onpointerup=B.onpointercancel=()=>{stick=null;vec=[0,0];pad.hidden=true};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('stop').onclick=pause;
+const calmUI=()=>{document.body.classList.toggle('calm',calm);$('calm').textContent=calm?'Motion off':'Motion on';$('calm').setAttribute('aria-pressed',calm)};calmUI();
+$('calm').onclick=()=>{calm=!calm;calmUI();save()};
 $('rewind').onclick=e=>{rewind();e.currentTarget.blur()};$('help').onclick=e=>{helped[lv]=!helpOn();guide();e.currentTarget.blur()};$('retry').onclick=e=>{retry();e.currentTarget.blur()};$('undo').onclick=e=>{undo();e.currentTarget.blur()};$('reset').onclick=e=>{load(lv);e.currentTarget.blur()};
 const mutes=document.querySelectorAll('.mute'),muteUI=()=>mutes.forEach(b=>{b.textContent=quiet?'Sound off':'Sound on';b.setAttribute('aria-pressed',quiet)});muteUI();
 mutes.forEach(b=>b.onclick=()=>{quiet=!quiet;muteUI();save();b.blur()});
@@ -563,17 +607,19 @@ $('crew').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.w)}
 $('rooms').onclick=e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)};
 
 function tick(){
- if(screen!=='game'||mode==='won'||mode==='fail')return;
+ if(screen!=='game'||mode==='won'||mode==='fail'||mode==='pause')return;
  let[x,y]=vec;for(const k of keys){x+=DIR[k][0];y+=DIR[k][1]}x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));
  if(mode==='ready'){if(!x&&!y)return;mode='run'}
- const was=g.open.size,ev=step(g,x,y);
+ const old=g.open,was=old.size,ev=step(g,x,y),left=g.end-g.t;
+ for(const c of'abch')if(g.open.has(c)!==old.has(c))tell(`${PLATE[c]} door ${old.has(c)?'shut':'open'}`);
+ if(left===10*HZ||left===5*HZ)tell(`${left/HZ} seconds left`);
  if(g.open.size!==was)beep([g.open.size>was?330:220,.06]);
- if(ev==='loot')beep([660],[880]);
+ if(ev==='loot'){beep([660],[880]);const n=g.loot.length-g.got.size;tell(n?`Cheese grabbed, ${n} to go`:'All the cheese grabbed. Get to the exit')}
  if(ev==='win')finish();
  if(ev==='honk'){const b=g.by,[t,tip,art]=b.hound?['Woof! Caught','He walks where you walked. Make a loop before you turn back.',hound()]:b.cat?['Hiss! Spotted','Cross while Whiskers is snoring, and never touch him.',cat()]:b.owl?['Hoot! Spotted',b.stare!=null?'He never looks away. Send Cleo, or stay out of the beam.':'Move just after the beam swings past.',owl()]:['Honk! Spotted','Stay behind the guard, out of the torchlight.',duck()];beep([240,.2,'sawtooth'],[180,.3,'sawtooth']);fail(t,tip,art)}
  if(ev==='zap'){beep([900,.2,'sawtooth'],[90,.3,'sawtooth']);fail('Zapped!','Wait for the beam to go dark, then cross.',ART[who]())}
  if(ev==='bump'){beep([400,.2,'triangle'],[410,.3,'triangle']);fail('Paradox!','You ran into your own past. Keep your distance.',ART[who](HUE[0],1))}
- if(ev==='time'){beep([300],[220,.3]);fail('Out of time',echoes.length<LEVELS[lv].max?'Were you holding a door? Save this run. If not, try again.':'Try again, or undo your last run and change the plan.',ART[who](),1)}
+ if(ev==='time'){beep([300],[220,.3]);fail('Out of time',echoes.length<LEVELS[lv].max?(useful()?'This run is worth keeping. Save it, or try again.':'Nobody was on a plate. Try again and finish on one.'):'Try again, or undo your last run and change the plan.',ART[who](),1)}
 }
 let prev=0,acc=0;
 function frame(n){acc+=Math.max(0,Math.min(100,n-prev));prev=n;let moved=0;while(acc>=1000/HZ){acc-=1000/HZ;tick();moved=1}if(moved&&screen==='game'&&mode!=='won')draw();requestAnimationFrame(frame)}

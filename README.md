@@ -10,12 +10,13 @@ Open `index.html` in a browser. The whole game is in that one file, with nothing
 
 | Key | Action |
 | --- | --- |
-| Arrows, WASD or drag | Move |
+| Arrows, WASD or drag | Move. Dragging sets the direction, and you keep walking until you let go |
 | 1–5 | Pick a crew member |
 | R or Space | Save this run |
 | Z | Undo the last saved run |
 | T | Retry the run |
 | X | Restart the room |
-| Esc | Home |
+| P | Pause |
+| Esc | Pause, then home |
 
 Best times are saved in the browser you play in.
