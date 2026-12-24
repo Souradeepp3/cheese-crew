@@ -27,6 +27,17 @@ button:disabled{background:transparent;color:#d9a3ad;box-shadow:inset 0 0 0 2px 
 #stop{flex:none;width:44px;padding:0;display:grid;place-items:center}
 #pad{position:fixed;z-index:5;width:112px;height:112px;margin:-56px;border-radius:50%;border:4px solid #fff;background:#2b071355;pointer-events:none}
 #pad i{position:absolute;inset:30px;border-radius:50%;background:#fff}
+body.touch #pad{display:none}
+#pads{display:none}
+.touch #pads{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+#saver{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.touch #slots{margin:0}
+.touch #rewind{min-height:56px}
+#dpad{flex:none;display:grid;grid-template:repeat(3,46px)/repeat(3,46px);gap:4px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#dpad i{display:grid;place-items:center;border-radius:12px;background:#8f2b4a;color:var(--pale);box-shadow:0 5px 0 #2b0713,inset 0 2px 0 #b5486a}
+#dpad svg{width:22px;height:22px}
+#dpad i.on{transform:translateY(4px);background:var(--cheese);color:var(--ink);box-shadow:0 1px 0 #2b0713}
+button{touch-action:manipulation}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 button:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
 #hero{position:relative;overflow:hidden;background:var(--wine)}
@@ -85,6 +96,42 @@ button:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
 kbd{font:700 14px Rubik,sans-serif;background:var(--pale);color:var(--ink);border-radius:5px;padding:2px 7px}
 @media(max-width:620px){#hero>div{grid-template-columns:minmax(0,1fr);gap:0}#hero::after{height:10vw}#hero .row{padding-bottom:4px}#hero p{font-size:17px;margin:10px 0 16px}#rooms{grid-template-columns:repeat(2,minmax(0,1fr))}#rooms button{padding:8px;gap:8px}#rooms b{font-size:21px}#how ol{grid-template-columns:minmax(0,1fr)}#win svg{max-width:24%}#win p{margin:4px 0 8px;font-size:15px;line-height:1.3}#win button{padding:8px 11px;font-size:15px}#tools button{padding:8px 11px;font-size:15px}#crew{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr)}#crew button{flex-direction:column;gap:2px;padding:6px 4px;text-align:center}#crew span{font-size:13px}#crew:has(:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}#cast>div{grid-template-columns:minmax(0,1fr)}#cast svg{height:180px}}
 @media(min-width:621px) and (max-width:900px){#rooms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Home page: the crew breathes and fidgets, the torch sweeps, the three cards act out a heist */
+#home .bod,#home .tail,.shine path{transform-box:fill-box;transform-origin:50% 100%}
+#home .tail{transform-origin:100% 100%}.shine path{transform-origin:50% 50%}
+body:not(.calm) #home .bod{animation:breathe 1.6s var(--d,0s) infinite alternate ease-in-out}
+body:not(.calm) #home .tail{animation:wag 1.1s infinite alternate ease-in-out}
+body:not(.calm) .rise{animation:rise .7s var(--d,0s) backwards cubic-bezier(.2,1.5,.4,1)}
+body:not(.calm) #home .leap .bod{animation:leap 4.5s calc(var(--d,0s) + 1.2s) infinite ease-in-out}
+body:not(.calm) .dash{animation:dash 6s 1.5s infinite ease-in-out}
+body:not(.calm) .ghost{animation:ghost 4s infinite alternate ease-in-out}
+.sweep{transform-origin:555px 338px}body:not(.calm) .sweep{animation:sweep 3.4s infinite alternate ease-in-out}
+.wedge{transform-origin:350px 318px}body:not(.calm) .wedge{animation:wedge 3s infinite alternate ease-in-out}
+.shine path{opacity:0}body:not(.calm) .shine path{animation:twinkle 3.6s var(--d,0s) infinite}
+body:not(.calm) .peek{animation:peek 9s 3s infinite ease-in-out}
+body:not(.calm) #play{animation:nudge 4s 2s infinite}
+.leaf1,.leaf2{opacity:0}
+body:not(.calm) .leaf1{animation:shut1 5s infinite}body:not(.calm) .walk1{animation:walk1 5s infinite ease-in-out}
+body:not(.calm) .leaf2{animation:shut2 6s infinite}body:not(.calm) .walk2a{animation:walk2a 6s infinite ease-in-out}body:not(.calm) .walk2b{animation:walk2b 6s infinite ease-in-out}
+body:not(.calm) .walk3{animation:walk3 5s infinite ease-in-out}
+@keyframes breathe{to{transform:scale(1.02,.965)}}
+@keyframes wag{to{transform:rotate(-9deg)}}
+@keyframes rise{from{transform:translateY(70px);opacity:0}}
+@keyframes leap{0%,70%,100%{transform:none}76%{transform:scale(1.08,.86)}85%{transform:translateY(-17px) scale(.96,1.06)}94%{transform:scale(1.06,.9)}}
+@keyframes dash{0%,55%,100%{transform:none}62%{transform:translate(-9px,-3px)}68%{transform:translate(-20px,0)}80%{transform:translate(-20px,0)}87%{transform:translate(-9px,-3px)}94%{transform:none}}
+@keyframes ghost{from{opacity:.95}to{opacity:.35}}
+@keyframes sweep{from{transform:rotate(-5deg)}to{transform:rotate(8deg)}}
+@keyframes wedge{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg) translateY(-5px)}}
+@keyframes twinkle{0%,60%,100%{opacity:0;transform:scale(.2)}75%{opacity:1;transform:rotate(45deg)}90%{opacity:0;transform:scale(.2) rotate(90deg)}}
+@keyframes peek{0%,60%,100%{transform:none}68%,86%{transform:translateY(62px)}}
+@keyframes nudge{0%,88%,100%{transform:none}92%{transform:scale(1.05)}96%{transform:scale(.99)}}
+@keyframes walk1{0%,8%{transform:translateX(-62px)}34%,82%{transform:none}100%{transform:translateX(-62px)}}
+@keyframes shut1{0%,29%{opacity:1}31%,84%{opacity:0}87%,100%{opacity:1}}
+@keyframes walk2a{0%,4%{transform:translateX(-62px)}24%,94%{transform:none}100%{transform:translateX(-62px)}}
+@keyframes shut2{0%,21%{opacity:1}23%,95%{opacity:0}97%,100%{opacity:1}}
+@keyframes walk2b{0%,32%{transform:none}70%,90%{transform:translateX(112px)}95%{transform:translateX(112px);opacity:1}96%{transform:translateX(112px);opacity:0}97%{transform:none;opacity:0}100%{opacity:1}}
+@keyframes walk3{0%,14%{transform:none;opacity:1}72%,88%{transform:translateX(-128px);opacity:1}93%{transform:translateX(-128px);opacity:0}95%{transform:none;opacity:0}100%{opacity:1}}
+@media(orientation:landscape){.touch main{width:min(100% - 336px,max(280px,calc((100svh - 128px)*1.6)));padding-block:8px 20px}.touch header{margin-bottom:6px}.touch #dpad{position:fixed;right:10px;bottom:20px}.touch #saver{position:fixed;left:10px;bottom:20px;width:148px}.touch #say{position:fixed;left:10px;top:12px;width:148px;margin:0;font-size:14px;line-height:1.35}}
 body:not(.calm) .hop{animation:hop .5s infinite alternate ease-in-out}@keyframes hop{to{transform:translateY(-9px)}}body:not(.calm) .roll{animation:roll .42s infinite linear}@keyframes roll{to{transform:translateX(32px)}}
 </style>
 </head>
@@ -98,7 +145,7 @@ body:not(.calm) .hop{animation:hop .5s infinite alternate ease-in-out}@keyframes
 <li><svg id="h1" viewBox="0 0 320 150"></svg><h3>Stand on a plate</h3><p>Its door stays open only while someone is on it.</p></li>
 <li><svg id="h2" viewBox="0 0 320 150"></svg><h3>Save the run and rewind</h3><p>The clock goes back, and your past self repeats every step.</p></li>
 <li><svg id="h3" viewBox="0 0 320 150"></svg><h3>Grab the cheese, get out</h3><p>Take every cheese and reach the exit before time runs out.</p></li></ol>
-<p id="keys">Move with <kbd>arrows</kbd> or <kbd>WASD</kbd>, or drag anywhere on the room: your runner heads the way you drag and keeps going until you let go. <kbd>R</kbd> or <kbd>Space</kbd> saves the run and rewinds. <kbd>Z</kbd> undoes the last saved run. <kbd>T</kbd> retries just this run. <kbd>X</kbd> restarts the room. <kbd>P</kbd> or <kbd>Esc</kbd> pauses, and pressing it again carries on. <kbd>1</kbd> to <kbd>5</kbd> choose who runs in rooms with a crew.</p></div></section>
+<p id="keys">Move with <kbd>arrows</kbd> or <kbd>WASD</kbd>, or drag on the room. On a touchscreen, hold the arrow pad under the room and slide your thumb to turn. <kbd>R</kbd> or <kbd>Space</kbd> saves the run and rewinds. <kbd>Z</kbd> undoes the last saved run. <kbd>T</kbd> retries just this run. <kbd>X</kbd> restarts the room. <kbd>P</kbd> or <kbd>Esc</kbd> pauses, and pressing it again carries on. <kbd>1</kbd> to <kbd>5</kbd> choose who runs in rooms with a crew.</p></div></section>
 <section id="cast"><div>
 <h2>Who's in the museum</h2>
 <article><svg id="c1" viewBox="-60 -104 120 116"></svg><h3>Bandit</h3><p>The all-rounder. Take every cheese in the room, then get back to the exit before the clock runs out.</p></article>
@@ -122,6 +169,7 @@ body:not(.calm) .hop{animation:hop .5s infinite alternate ease-in-out}@keyframes
 <svg id="board" tabindex="-1" viewBox="0 0 1024 640" role="img" aria-label="Museum room seen from above"><g id="floor"></g><g id="things"></g><g id="cones"></g><g id="actors"></g><g id="fx" pointer-events="none"><g id="arrow" visibility="hidden"><g class="hop"><path d="M-11-62h22v26h17L0-6-28-36h17Z" fill="#fff" stroke="#2b0713" stroke-width="5" stroke-linejoin="round"/></g></g></g></svg>
 <div id="win" hidden></div>
 </div>
+<div id="pads"><div id="saver"></div><div id="dpad" role="img" aria-label="Arrow pad: hold to walk"><i data-d="u" style="grid-area:1/2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 22 19H2Z" fill="currentColor" transform="rotate(0 12 12)"/></svg></i><i data-d="l" style="grid-area:2/1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 22 19H2Z" fill="currentColor" transform="rotate(270 12 12)"/></svg></i><i data-d="r" style="grid-area:2/3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 22 19H2Z" fill="currentColor" transform="rotate(90 12 12)"/></svg></i><i data-d="d" style="grid-area:3/2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 22 19H2Z" fill="currentColor" transform="rotate(180 12 12)"/></svg></i></div></div>
 <p id="say" aria-live="polite"></p><p id="live" aria-live="polite"></p><div id="pad" hidden><i></i></div>
 <div id="crew" role="group" aria-label="Who runs next" hidden></div>
 <div id="tools"><div id="slots" aria-label="Saved runs"></div>
@@ -274,7 +322,7 @@ function step(g,dx,dy){
 }
 /*ENDSIM*/
 
-const $=i=>document.getElementById(i),T=64,TOUCH=matchMedia('(pointer:coarse)').matches;
+const $=i=>document.getElementById(i),T=64,HANDS=matchMedia('(pointer:coarse)').matches;
 const HUE=['#ff8a3d','#c6f04d','#4d7dff'],DOOR={a:'#36d1dc',b:'#ffd23f',c:'#fff4f0',h:'#b9a0ff'};
 const SHAPE={a:'<circle r="9"/>',b:'<path d="M0-10 10 8H-10Z"/>',c:'<path d="M-8-8H8V8H-8Z"/>',h:'<path d="M-7-6H7L12 10H-12Z"/><circle cy="-9" r="4"/>'};
 
@@ -423,7 +471,7 @@ const helped={},helpOn=()=>helped[lv]??[0,1,6,7,9,10,11,15,17,18,24,26,28].inclu
 function guide(){
  const c=helpOn()&&mode!=='won'&&mode!=='fail'?coach():{},belt=c.at&&lv>8&&nextBelt(c.at);
  let t=belt?c.text+' Take the belt under the arrow.':c.text||msg;
- if(mode==='ready'&&lv<2&&!echoes.length)t+=TOUCH?' Drag on the room to steer. Bandit keeps walking until you let go.':' Use the arrow keys, or drag on the room and Bandit walks that way until you let go.';
+ if(mode==='ready'&&lv<2&&!echoes.length)t+=document.body.classList.contains('touch')?' Hold the arrows to walk. Slide between two for a diagonal.':' Use the arrow keys, or drag on the room and Bandit walks that way until you let go.';
  if(mode==='ready'&&lv===2)t+=' From this room on, bumping into a past self ends the run.';
  if(mode==='run'&&g.t<g.warn)t='You’re not on a plate, so this run won’t hold a door. Save again if you’re sure.';
  if(belt)c.at=belt;
@@ -569,17 +617,23 @@ function home(){
 $('wipe').onclick=()=>{const b=$('wipe');if(b.textContent==='Erase my progress'){b.textContent='Press again to erase all times';return}for(const k in best)delete best[k];echoes=[];lv=0;save();home()};
 $('back').onclick=()=>show('home');
 {const at=(x,y,k,a,f=1)=>`<g transform="translate(${x} ${y}) scale(${k*f} ${k})">${a}</g>`,pl=(x,c,sh)=>`<path d="M${x-30} 104h60v30h-60Z" fill="#2b071355"/><path d="M${x-30} 96h60v32h-60Z" fill="${c}"/><g fill="#2b0713" transform="translate(${x} 112)">${sh}</g>`,
- dr=o=>`<path d="M208 0h34v150h-34Z" fill="#8f1f3d"/><path d="M208 44h34v92h-34Z" fill="${o?'#f6b6b2':'#36d1dc'}" stroke="#3d0a1b" stroke-width="5"/>`,arch=(x,w,c)=>`<path d="M${x} 60h${w}v${w*.8}h-${w}Z" fill="#ffd23f"/><path d="M${x+9} 69h${w-18}v${w*.8-18}h-${w-18}Z" fill="${c}"/>`;
- $('poster').innerHTML=arch(20,110,'#7ed3d6')+at(75,108,1.3,cheese())+arch(570,110,'#fff4f0')+at(625,136,.6,duck())+
- `<path d="M215 446V190Q215 40 350 40T485 190V446Z" fill="#6a1330"/><path d="M235 446V195Q235 62 350 62T465 195V446Z" fill="#8f1f3d"/><linearGradient id="torch"><stop stop-color="#fff3a8" stop-opacity="0"/><stop offset="1" stop-color="#fff3a8" stop-opacity=".55"/></linearGradient><path d="M555 338L60 170V470Z" fill="url(#torch)"/>`+
- `<path d="M265 330h170l14 130H251Z" fill="#fff4f0"/><path d="M252 318h196v24H252Z" fill="#ffe4df"/>`+at(350,250,5,cheese())+
- `<g opacity=".8">${at(70,440,1.5,coon(HUE[2],1))+at(265,452,1.5,coon(HUE[0],1))}</g>`+at(165,480,2.1,bear())+at(355,498,2.3,coon())+at(485,496,1.8,mouse())+at(62,496,1.65,cham())+at(262,508,1.5,frog())+at(635,475,2,duck(),-1);
- $('h1').innerHTML=dr(1)+pl(90,DOOR.a,SHAPE.a)+at(90,116,1.1,coon());
- $('h2').innerHTML=dr(1)+pl(90,DOOR.a,SHAPE.a)+at(90,116,1.1,coon(HUE[0],1))+at(165,138,1.1,coon());
- $('h3').innerHTML=dr(1)+pl(60,DOOR.a,SHAPE.a)+at(60,116,1.1,coon(HUE[0],1))+at(272,138,1.1,coon())+at(300,112,.7,cheese())}
-const keys=new Set,DIR={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]};let stick=null,vec=[0,0];
+ dr=o=>`<path d="M208 0h34v150h-34Z" fill="#8f1f3d"/><path d="M208 44h34v92h-34Z" fill="${o?'#f6b6b2':'#36d1dc'}" stroke="#3d0a1b" stroke-width="5"/>`,c=(d,k,a)=>`<g class="${k}" style="--d:${d}s">${a}</g>`,shut=n=>`<path class="leaf${n}" d="M208 44h34v92h-34Z" fill="#36d1dc" stroke="#3d0a1b" stroke-width="5"/>`,arch=(x,w,c)=>`<path d="M${x} 60h${w}v${w*.8}h-${w}Z" fill="#ffd23f"/><path d="M${x+9} 69h${w-18}v${w*.8-18}h-${w-18}Z" fill="${c}"/>`;
+ $('poster').innerHTML=arch(20,110,'#7ed3d6')+at(75,108,1.3,cheese())+arch(570,110,'#fff4f0')+`<clipPath id="frame"><path d="M579 69h92v70h-92Z"/></clipPath><g clip-path="url(#frame)"><g class="peek">${at(625,136,.6,duck())}</g></g>`+
+ `<path d="M215 446V190Q215 40 350 40T485 190V446Z" fill="#6a1330"/><path d="M235 446V195Q235 62 350 62T465 195V446Z" fill="#8f1f3d"/><linearGradient id="torch"><stop stop-color="#fff3a8" stop-opacity="0"/><stop offset="1" stop-color="#fff3a8" stop-opacity=".55"/></linearGradient><path class="sweep" d="M555 338L60 170V470Z" fill="url(#torch)"/>`+
+ `<path d="M265 330h170l14 130H251Z" fill="#fff4f0"/><path d="M252 318h196v24H252Z" fill="#ffe4df"/>`+c(0,'wedge',at(350,250,5,cheese()))+`<g class="shine" fill="#fff">${[[285,205,0],[420,170,1.3],[395,275,2.4]].map(([x,y,d])=>`<path style="--d:${d}s" d="M${x} ${y-17}l4 13 13 4-13 4-4 13-4-13-13-4 13-4Z"/>`).join('')}</g>`+
+ `<g opacity=".85" ><g class="ghost">${at(70,440,1.5,coon(HUE[2],1))+at(265,452,1.5,coon(HUE[0],1))}</g></g>`+c(0.1,'rise',at(165,480,2.1,bear()))+c(0.3,'rise leap',at(355,498,2.3,coon()))+c(0.45,'rise',c(0.45,'dash',at(485,496,1.8,mouse())))+c(0.2,'rise',at(62,496,1.65,cham()))+c(.4,'rise',c(2.2,'leap',at(262,508,1.5,frog())))+at(635,475,2,duck(),-1);
+ $('h1').innerHTML=dr(1)+shut(1)+pl(90,DOOR.a,SHAPE.a)+c(0,'walk1',at(90,116,1.1,coon()));
+ $('h2').innerHTML=dr(1)+shut(2)+pl(90,DOOR.a,SHAPE.a)+c(0,'walk2a',at(90,116,1.1,coon(DOOR.a,1)))+c(0,'walk2b',at(165,138,1.1,coon()));
+ $('h3').innerHTML=dr(1)+pl(60,DOOR.a,SHAPE.a)+at(60,116,1.1,coon(DOOR.a,1))+c(0,'walk3',at(272,138,1.1,coon(),-1)+at(246,112,.7,cheese()))}
+const keys=new Set,DIR={ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]};let stick=null,vec=[0,0],thumb=null,dir='';
+// press in the arrows for the way we are heading, with a tick of vibration where the phone allows it
+function lit(){
+ const now=(vec[1]<-.3?'u':vec[1]>.3?'d':'')+(vec[0]<-.3?'l':vec[0]>.3?'r':'');if(now===dir)return;dir=now;
+ for(const i of $('dpad').children)i.classList.toggle('on',now.includes(i.dataset.d));
+ if(now&&thumb!=null)navigator.vibrate?.(10)
+}
 // forget anything still held, so a new run waits for a fresh key press or drag
-function drop(){keys.clear();stick=null;vec=[0,0];$('pad').hidden=true}
+function drop(){keys.clear();stick=null;vec=[0,0];$('pad').hidden=true;thumb=null;lit()}
 addEventListener('keydown',e=>{
  if(screen!=='game'||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.code==='Escape'||e.code==='KeyP'){if(e.repeat)return;return mode==='pause'?resume():mode==='run'||mode==='ready'?pause():e.code==='Escape'&&show('home')}
@@ -597,8 +651,18 @@ B.onpointermove=e=>{if(!stick)return;const x=e.clientX-stick[0],y=e.clientY-stic
  vec=m>12?[x/m,y/m]:[0,0];
  // nearly straight counts as straight
  if(Math.abs(vec[1])<.31&&vec[0])vec=[Math.sign(x),0];else if(Math.abs(vec[0])<.31&&vec[1])vec=[0,Math.sign(y)];
- if(m>50)stick=[e.clientX-x/m*50,e.clientY-y/m*50];padAt()};
-B.onpointerup=B.onpointercancel=()=>{stick=null;vec=[0,0];pad.hidden=true};
+ if(m>50)stick=[e.clientX-x/m*50,e.clientY-y/m*50];padAt();lit()};
+B.onpointerup=B.onpointercancel=()=>{if(!stick)return;stick=null;vec=[0,0];pad.hidden=true;lit()};
+const D=$('dpad'),steer=e=>{
+ const b=D.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2;
+ if(Math.hypot(x,y)<10)vec=[0,0];else{const a=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4;vec=[Math.round(Math.cos(a)*1e3)/1e3,Math.round(Math.sin(a)*1e3)/1e3]}
+ lit()};
+D.onpointerdown=e=>{e.preventDefault();if(mode==='pause'||thumb!=null)return;stick=null;thumb=e.pointerId;D.setPointerCapture(thumb);steer(e)};
+D.onpointermove=e=>{if(e.pointerId===thumb)steer(e)};
+D.onpointerup=D.onpointercancel=e=>{if(e.pointerId===thumb){thumb=null;vec=[0,0];lit()}};
+D.oncontextmenu=e=>e.preventDefault();
+const touchUI=()=>{if(document.body.classList.contains('touch'))return;document.body.classList.add('touch');$('saver').append($('slots'),$('rewind'))};
+if(HANDS)touchUI();else addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchUI()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')pause()});
 $('stop').onclick=pause;
 const calmUI=()=>{document.body.classList.toggle('calm',calm);$('calm').textContent=calm?'Motion off':'Motion on';$('calm').setAttribute('aria-pressed',calm)};calmUI();

@@ -10,7 +10,7 @@ Open `index.html` in a browser. The whole game is in that one file, with nothing
 
 | Key | Action |
 | --- | --- |
-| Arrows, WASD or drag | Move. Dragging sets the direction, and you keep walking until you let go |
+| Arrows or WASD | Move. On a touchscreen, use the arrow pad. Dragging on the room works too |
 | 1–5 | Pick a crew member |
 | R or Space | Save this run |
 | Z | Undo the last saved run |
