@@ -37,7 +37,9 @@ body.touch #pad{display:none}
 #dpad i{display:grid;place-items:center;border-radius:12px;background:#8f2b4a;color:var(--pale);box-shadow:0 5px 0 #2b0713,inset 0 2px 0 #b5486a}
 #dpad svg{width:22px;height:22px}
 #dpad i.on{transform:translateY(4px);background:var(--cheese);color:var(--ink);box-shadow:0 1px 0 #2b0713}
-button{touch-action:manipulation}
+button,#game,#game *{touch-action:manipulation}
+#game #board,#game #board *,#game #dpad,#game #dpad *{touch-action:none}
+#game{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 button:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
 #hero{position:relative;overflow:hidden;background:var(--wine)}
@@ -661,6 +663,12 @@ D.onpointerdown=e=>{e.preventDefault();if(mode==='pause'||thumb!=null)return;sti
 D.onpointermove=e=>{if(e.pointerId===thumb)steer(e)};
 D.onpointerup=D.onpointercancel=e=>{if(e.pointerId===thumb){thumb=null;vec=[0,0];lit()}};
 D.oncontextmenu=e=>e.preventDefault();
+// iPhones read quick taps as double-tap zoom and two thumbs as a pinch. Stop both in play, but let a page that is already zoomed be pinched back
+const firm={passive:false},zoomed=()=>(window.visualViewport?.scale||1)>1.02,stop=e=>{if(e.cancelable)e.preventDefault()};
+for(const el of[D,B])for(const t of['touchstart','touchend'])el.addEventListener(t,e=>{if(!zoomed()||e.touches.length<2)stop(e)},firm);
+$('game').addEventListener('touchmove',e=>{if(e.touches.length>1&&!zoomed())stop(e)},firm);
+for(const t of['gesturestart','gesturechange'])$('game').addEventListener(t,e=>{if(!zoomed())stop(e)},firm);
+$('game').addEventListener('dblclick',stop);
 const touchUI=()=>{if(document.body.classList.contains('touch'))return;document.body.classList.add('touch');$('saver').append($('slots'),$('rewind'))};
 if(HANDS)touchUI();else addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchUI()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')pause()});
