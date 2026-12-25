@@ -208,7 +208,7 @@ const LEVELS=[
 '################','#L....#..#....L#','#.....#..#.....#','#..####..####..#','#..............#','#......S.......#','#..####..####..#','#.....#..#.....#','#L....#..#....L#','################'],geese:[]},
 {name:'Laser brie',time:18,max:2,hint:'Red beams switch off for a moment, then come back. Cross while the emitters are dark.',map:[
 '################','#a..#.....z...L#','#...#.....z....#','#...#.....z....#','#.S.A.....######','#...#.........b#','#...#.....######','#...#.....B...L#','#...#.....B....#','################'],geese:[]},
-{name:'The big cheese',time:20,max:3,hint:'Three plates, two geese, one enormous cheese. Plan who stands where before you run.',map:[
+{name:'The big cheese',time:25,max:3,hint:'Three plates, two geese, one enormous cheese. Geese swing their torch round as they turn, and they can see through open doors. The top right corner by the cheese is a safe place to wait.',map:[
 '################','#..a#......#..c#','#...#......#...#','#...#......B...#','#.S.A......#####','#...#......C...#','#...#..##..#...#','#...#..##..#.L.#','#..b#......#...#','################'],geese:[[[6,5],[9,5],[9,8],[6,8]],[[12,8],[14,8]]]},
 {name:'Pip squeaks by',time:20,max:1,crew:['coon','mouse'],hint:'Meet Pip. Pip fits through mouse holes but is too light to press a plate. Pick who runs before you move.',map:[
 '################','#......#.......#','#......#.......#','#......A.......#','#.S....#....####','#......#....m.L#','#......#....####','#..a...#.......#','#......#......L#','################'],geese:[]},
@@ -281,8 +281,8 @@ function guardAt(p,g){
  const T=g.trail,[x,y]=T.length<TRAIL?[-9,-9]:T[0],[a,b]=T[Math.min(4,T.length-1)];
  return{x,y,d:Math.atan2(b-y,a-x),walk:0,sight:.01}
 }
-// feet are drawn a little below the runner's centre, so a plate reaches further up than down
-const onPlate=(x,y,p)=>Math.abs(x-p.x)<.66&&y-p.y>-.78&&y-p.y<.62;
+// feet are drawn a little below the runner's centre, so plates and cheese reach further up than down
+const reach=(x,y,p)=>Math.abs(x-p.x)<.66&&y-p.y>-.78&&y-p.y<.62;
 function newRun(lv,echoes,who='coon'){
  const L=LEVELS[lv],loot=[],plates=[];let s;
  L.map.forEach((r,y)=>[...r].forEach((c,x)=>{const o={x:x+.5,y:y+.5,c};if(c==='S')s=o;if(c==='L')loot.push(o);if('abch'.includes(c))plates.push(o)}));
@@ -313,9 +313,9 @@ function step(g,dx,dy){
  {const[a,b]=g.trail.at(-1);if(Math.hypot(g.x-a,g.y-b)>=.1)g.trail=[...g.trail,[g.x,g.y]].slice(-TRAIL)}
  g.rec.push([+g.x.toFixed(3),+g.y.toFixed(3)]);
  const all=[[g.x,g.y,g.who],...g.echoes.map(e=>[...echoAt(e,g.t),e.who])];
- g.open=new Set(g.plates.filter(p=>all.some(([x,y,w])=>CREW[w].press.includes(p.c)&&onPlate(x,y,p))).map(p=>p.c));
+ g.open=new Set(g.plates.filter(p=>all.some(([x,y,w])=>CREW[w].press.includes(p.c)&&reach(x,y,p))).map(p=>p.c));
  let ev='';
- g.loot.forEach((l,i)=>{if(!g.got.has(i)&&all.some(([x,y])=>Math.hypot(x-l.x,y-l.y)<.62)){g.got.add(i);ev='loot'}});
+ g.loot.forEach((l,i)=>{if(!g.got.has(i)&&all.some(([x,y])=>reach(x,y,l))){g.got.add(i);ev='loot'}});
  {const c=at(g,g.x,g.y);if(g.who!=='tort'&&(c==='Z'||(c==='z'&&laserOn(g.t))))return'zap'}
  for(const p of g.L.geese){g.by=p;const o=guardAt(p,g),X=g.x-o.x,Y=g.y-o.y,r=Math.hypot(X,Y);
   if(r<.6)return'honk';
@@ -449,7 +449,7 @@ const PLATE={a:'blue',b:'yellow',c:'white',h:'big lilac'};
 function nextBelt(o){
  if(who==='bird')return;
  const M=g.L.map,key=(x,y)=>y*16+x,sx=Math.floor(g.x),sy=Math.floor(g.y),from=new Map([[key(sx,sy),-1]]),q=[[sx,sy]],goal=key(Math.floor(o.x),Math.floor(o.y));
- const held=c=>echoes.some(e=>{const[x,y]=e.rec[e.rec.length-1],p=g.plates.find(p=>p.c===c);return CREW[e.who].press.includes(c)&&onPlate(x,y,p)});
+ const held=c=>echoes.some(e=>{const[x,y]=e.rec[e.rec.length-1],p=g.plates.find(p=>p.c===c);return CREW[e.who].press.includes(c)&&reach(x,y,p)});
  for(const[x,y]of q){if(key(x,y)===goal)break;
   for(const[a,b]of Object.values(BELT)){const X=x+a,Y=y+b,c=M[Y]?.[X]??'#',k=key(X,Y),here=BELT[M[y][x]],there=BELT[c];
    if(from.has(k)||c==='#'||(c==='m'&&who!=='mouse')||(c==='w'&&who!=='frog')||(c==='Z'&&who!=='tort')||('ABCH'.includes(c)&&!held(c.toLowerCase()))||(here&&here[0]===-a&&here[1]===-b)||(there&&there[0]===-a&&there[1]===-b))continue;
@@ -459,7 +459,7 @@ function nextBelt(o){
  const belt=k=>!!BELT[M[k>>4][k&15]],i=path.findIndex((k,i)=>i&&belt(k)&&!belt(path[i-1]));
  return i<0?undefined:{x:(path[i]&15)+.5,y:(path[i]>>4)+.5}
 }
-const stepDone=([,k])=>echoes.some(e=>Array.isArray(k)?k.every(i=>e.rec.some(q=>Math.hypot(q[0]-g.loot[i].x,q[1]-g.loot[i].y)<.62)):holds(e)===k);
+const stepDone=([,k])=>echoes.some(e=>Array.isArray(k)?k.every(i=>e.rec.some(([x,y])=>reach(x,y,g.loot[i]))):holds(e)===k);
 let listed='';
 function steps(){
  const on=helpOn();$('steps').hidden=!on;if(!on)return;
@@ -474,10 +474,10 @@ function coach(){
  const todo=plan.filter(x=>!stepDone(x)),swap=w=>({text:`Choose ${CREW[w].name} below.`,who:w});
  const shut=echoes.map(holds).filter(c=>c&&!g.open.has(c)),wait=shut.length>1?`The doors open when your past selves reach their plates.`:`The ${PLATE[shut[0]]} door opens when your past self reaches its plate.`;
  if(todo.length>LEVELS[lv].max-echoes.length)return{text:'That saved run isn’t helping. Press “Undo last run” and try it again.',btn:'undo'};
- if(todo.length){const[w,k]=todo.find(([w,k])=>w===who&&!Array.isArray(k)&&onPlate(...me,plate(k)))||todo[0];
+ if(todo.length){const[w,k]=todo.find(([w,k])=>w===who&&!Array.isArray(k)&&reach(...me,plate(k)))||todo[0];
   if(who!==w)return swap(w);
   if(Array.isArray(k)){const i=k.find(i=>!g.got.has(i));return i==null?{text:'Good. Press “Save run and rewind”. Your past self will grab those again for you.',btn:'rewind'}:{text:'Grab the two cheeses on the left. You don’t need to come back.',at:g.loot[i]}}
-  if(onPlate(...me,plate(k)))return{text:`The ${PLATE[k]} door is open, but it shuts if you step off. Stay here and press “Save run and rewind”.`,btn:'rewind'};
+  if(reach(...me,plate(k)))return{text:`The ${PLATE[k]} door is open, but it shuts if you step off. Stay here and press “Save run and rewind”.`,btn:'rewind'};
   return{text:`${CREW[w].name}: walk onto the ${PLATE[k]} plate. It opens the ${PLATE[k]} door.${shut.length?' '+wait:''}`,at:plate(k)}}
  if(who!==last)return swap(last);
  const i=g.loot.findIndex((_,i)=>!g.got.has(i)&&!(lv===3&&[0,2].includes(i)));
@@ -537,7 +537,7 @@ function buildRoom(){
  $('board').setAttribute('aria-label',`Room ${lv+1}, ${LEVELS[lv].name}, seen from above`)
 }
 // a past self wears the colour and shape of the plate it ends up holding
-const holds=e=>{const[x,y]=e.rec.at(-1);return g.plates.find(p=>CREW[e.who].press.includes(p.c)&&onPlate(x,y,p))?.c};
+const holds=e=>{const[x,y]=e.rec.at(-1);return g.plates.find(p=>CREW[e.who].press.includes(p.c)&&reach(x,y,p))?.c};
 const pip=f=>{const[x,y,w,h]=f.split(' ').map(Number);return`translate(${x+w*.5} ${y+h*.82}) scale(${w/85})`};
 const hue=(e,i)=>DOOR[holds(e)]||HUE[i],badge=(e,at)=>{const c=holds(e);return c?`<g transform="${at}"><circle r="17" fill="#2b0713"/><g fill="${DOOR[c]}">${SHAPE[c]}</g></g>`:''};
 function mk(html){const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.innerHTML=html;const q=s=>e.querySelector(s);return{e,l1:q('.l1'),l2:q('.l2'),bod:q('.bod'),x:0,y:0,face:1,ph:0}}
@@ -592,7 +592,7 @@ function fail(title,text,art,late){
 const again=()=>begin(echoes.length?'Try again. The runs you saved are safe.':'');
 function saveRun(){echoes.push({who,rec:g.rec});save();beep([520],[390],[260]);begin(echoes.length<LEVELS[lv].max?'Run saved. Your past self will repeat it every time.':'Last run saved. Now make your getaway.')}
 // worth saving: stood on a plate this runner can press, or picked up some cheese on the way
-const useful=()=>g.plates.some(p=>CREW[who].press.includes(p.c)&&onPlate(g.x,g.y,p))||g.loot.some(l=>g.rec.some(([x,y])=>Math.hypot(x-l.x,y-l.y)<.62));
+const useful=()=>g.plates.some(p=>CREW[who].press.includes(p.c)&&reach(g.x,g.y,p))||g.loot.some(l=>g.rec.some(([x,y])=>reach(x,y,l)));
 let said=0;const tell=t=>{$('live').textContent=t+((said^=1)?'\u00a0':'')};
 let held;
 function pause(){
@@ -711,7 +711,7 @@ function tick(){
  if(g.open.size!==was)beep([g.open.size>was?330:220,.06]);
  if(ev==='loot'){beep([660],[880]);const n=g.loot.length-g.got.size;tell(n?`Cheese grabbed, ${n} to go`:'All the cheese grabbed. Get to the exit')}
  if(ev==='win')finish();
- if(ev==='honk'){const b=g.by,[t,tip,art]=b.hound?['Woof! Caught','He walks where you walked. Make a loop before you turn back.',hound()]:b.cat?['Hiss! Spotted','Cross while Whiskers is snoring, and never touch him.',cat()]:b.owl?['Hoot! Spotted',b.stare!=null?'He never looks away. Send Cleo, or stay out of the beam.':'Move just after the beam swings past.',owl()]:['Honk! Spotted','Stay behind the guard, out of the torchlight.',duck()];beep([240,.2,'sawtooth'],[180,.3,'sawtooth']);fail(t,tip,art)}
+ if(ev==='honk'){const b=g.by,[t,tip,art]=b.hound?['Woof! Caught','He walks where you walked. Make a loop before you turn back.',hound()]:b.cat?['Hiss! Spotted','Cross while Whiskers is snoring, and never touch him.',cat()]:b.owl?['Hoot! Spotted',b.stare!=null?'He never looks away. Send Cleo, or stay out of the beam.':'Move just after the beam swings past.',owl()]:['Honk! Spotted',lv===5?'Geese swing their torch round as they turn, and see through open doors. Wait in a corner until both look away.':'Stay behind the guard, out of the torchlight.',duck()];beep([240,.2,'sawtooth'],[180,.3,'sawtooth']);fail(t,tip,art)}
  if(ev==='zap'){beep([900,.2,'sawtooth'],[90,.3,'sawtooth']);fail('Zapped!','Wait for the beam to go dark, then cross.',ART[who]())}
  if(ev==='bump'){beep([400,.2,'triangle'],[410,.3,'triangle']);fail('Paradox!','You ran into your own past. Keep your distance.',ART[who](HUE[0],1))}
  if(ev==='time'){beep([300],[220,.3]);fail('Out of time',echoes.length<LEVELS[lv].max?(useful()?'This run is worth keeping. Save it, or try again.':'Nobody was on a plate. Try again and finish on one.'):'Try again, or undo your last run and change the plan.',ART[who](),1)}
