@@ -19,3 +19,7 @@ Open `index.html` in a browser. The whole game is in that one file, with nothing
 | P or Esc | Pause and resume |
 
 Best times are saved in the browser you play in.
+
+## Testing
+
+Add `?test` to the address to open every room. Nothing is saved in test mode.
