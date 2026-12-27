@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cheese Crew</title>
-<meta name="claude:search" content="A browser puzzle-stealth game called Cheese Crew. You run a crew robbing a cheese museum in short time loops: a raccoon, a mouse who fits through holes, a strong bear, a swimming frog, a chameleon guards can't see, a laser-proof tortoise and a flying magpie. Each past run replays as a coloured past self that holds doors open or grabs cheese. Goose, owl, cat and bloodhound guards keep watch, and one-way conveyor belts carry you along. An illustrated home page leads to 32 rooms that unlock one by one, with saved best times, a try again screen and a finale. Hand-drawn SVG characters, a crimson and pink museum, keyboard or touch controls. Similar to time-clone co-op puzzle games.">
+<meta name="claude:search" content="A browser puzzle-stealth game called Cheese Crew. You run a crew robbing a cheese museum in short time loops: a raccoon, a mouse who fits through holes, a strong bear, a swimming frog, a chameleon guards can't see, a laser-proof tortoise, a flying magpie and a skunk whose smell blinds guards. Each past run replays as a coloured past self that holds doors open or grabs cheese. Goose, owl, cat and bloodhound guards keep watch, with conveyor belts and pipes to ride. 100 rooms in ten chapters get harder step by step and unlock one by one, with saved best times, a try again screen and a finale. Hand-drawn SVG characters, a crimson and pink museum, keyboard or touch controls. Similar to time-clone co-op puzzle games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -55,7 +55,8 @@ button:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
 .band>div{max-width:1120px;margin:auto}
 .band h2{font-size:34px;margin-bottom:6px}
 #pick{background:var(--deep)}
-#rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+#rooms{margin:18px 0}#rooms details{border-radius:12px;background:#4a0f22;margin-bottom:10px}#rooms summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;cursor:pointer;border-radius:12px;list-style:none}#rooms summary::-webkit-details-marker{display:none}#rooms summary:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}#rooms summary h3{font-size:19px;flex:1}#rooms summary h3 small{font:400 14px Rubik,sans-serif}#rooms summary i{font-style:normal;font-variant-numeric:tabular-nums}#rooms summary::after{content:"";width:10px;height:10px;border:solid var(--pale);border-width:0 3px 3px 0;transform:rotate(45deg);margin:-5px 4px 0}#rooms [open] summary::after{transform:rotate(225deg);margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:4px 12px 14px}
 #rooms button{text-align:left;display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:68px}
 #rooms b{font:400 26px "Bowlby One",Impact,sans-serif;min-width:1.35em;text-align:center}
 #rooms span{line-height:1.2;font-size:15px}
@@ -98,8 +99,8 @@ button:focus-visible{outline:3px solid var(--cheese);outline-offset:2px}
 #cast svg{display:block;width:100%;height:230px}
 #keys{margin:0;line-height:2}
 kbd{font:700 14px Rubik,sans-serif;background:var(--pale);color:var(--ink);border-radius:5px;padding:2px 7px}
-@media(max-width:620px){#hero>div{grid-template-columns:minmax(0,1fr);gap:0}#hero::after{height:10vw}#hero .row{padding-bottom:4px}#hero p{font-size:17px;margin:10px 0 16px}#rooms{grid-template-columns:repeat(2,minmax(0,1fr))}#rooms button{padding:8px;gap:8px}#rooms b{font-size:21px}#how ol{grid-template-columns:minmax(0,1fr)}#win svg{max-width:24%}#win p{margin:4px 0 8px;font-size:15px;line-height:1.3}#win button{padding:8px 11px;font-size:15px}#tools button{padding:8px 11px;font-size:15px}#crew{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr)}#crew button{flex-direction:column;gap:2px;padding:6px 4px;text-align:center}#crew span{font-size:13px}#crew:has(:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}#cast>div{grid-template-columns:minmax(0,1fr)}#cast svg{height:180px}}
-@media(min-width:621px) and (max-width:900px){#rooms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#hero>div{grid-template-columns:minmax(0,1fr);gap:0}#hero::after{height:10vw}#hero .row{padding-bottom:4px}#hero p{font-size:17px;margin:10px 0 16px}#rooms .grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 8px 10px}#rooms button{padding:8px;gap:8px}#rooms b{font-size:21px}#how ol{grid-template-columns:minmax(0,1fr)}#win svg{max-width:24%}#win p{margin:4px 0 8px;font-size:15px;line-height:1.3}#win button{padding:8px 11px;font-size:15px}#tools button{padding:8px 11px;font-size:15px}#crew{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,1fr)}#crew button{flex-direction:column;gap:2px;padding:6px 4px;text-align:center}#crew span{font-size:13px}#crew:has(:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}#cast>div{grid-template-columns:minmax(0,1fr)}#cast svg{height:180px}}
+@media(min-width:621px) and (max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Home page: the crew breathes and fidgets, the torch sweeps, the three cards act out a heist */
 #home .bod,#home .tail,.shine path{transform-box:fill-box;transform-origin:50% 100%}
 #home .tail{transform-origin:100% 100%}.shine path{transform-origin:50% 50%}
@@ -156,15 +157,17 @@ body:not(.calm) .hop{animation:hop .5s infinite alternate ease-in-out}@keyframes
 <article><svg id="c1" viewBox="-60 -104 120 116"></svg><h3>Bandit</h3><p>The all-rounder. Take every cheese in the room, then get back to the exit before the clock runs out.</p></article>
 <article><svg id="c4" viewBox="-60 -104 120 116"></svg><h3>Pip</h3><p>The quickest, and the only one who fits through a mouse hole. Too light to press any plate.</p></article>
 <article><svg id="c5" viewBox="-60 -104 120 116"></svg><h3>Mabel</h3><p>Slow and strong. She presses every plate, and only she can shift the big lilac one.</p></article>
-<article><svg id="c7" viewBox="-60 -104 120 116"></svg><h3>Lily</h3><p>The swimmer. Fountains stop everyone else, but she paddles straight through. Joins in room 16.</p></article>
-<article><svg id="c8" viewBox="-60 -104 120 116"></svg><h3>Cleo</h3><p>The invisible one. Guards look right through her, but touching one still gives her away. Joins in room 19.</p></article>
-<article><svg id="c10" viewBox="-60 -104 120 116"></svg><h3>Otis</h3><p>The slowest of all, but no laser can hurt him, not even the double beams that never go dark. Joins in room 25.</p></article>
-<article><svg id="c11" viewBox="-60 -104 120 116"></svg><h3>Jet</h3><p>The flyer. Belts and fountains mean nothing up there, but she’s too light to press any plate. Joins in room 27.</p></article>
+<article><svg id="c7" viewBox="-60 -104 120 116"></svg><h3>Lily</h3><p>The swimmer. Fountains stop everyone else, but she paddles straight through. Joins in room <span data-join="frog"></span>.</p></article>
+<article><svg id="c8" viewBox="-60 -104 120 116"></svg><h3>Cleo</h3><p>The invisible one. Guards look right through her, but touching one still gives her away. Joins in room <span data-join="cham"></span>.</p></article>
+<article><svg id="c10" viewBox="-60 -104 120 116"></svg><h3>Otis</h3><p>The slowest of all, but no laser can hurt him, not even the double beams that never go dark. Joins in room <span data-join="tort"></span>.</p></article>
+<article><svg id="c11" viewBox="-60 -104 120 116"></svg><h3>Jet</h3><p>The flyer. Belts and fountains mean nothing up there, but she’s too light to press any plate. Joins in room <span data-join="bird"></span>.</p></article>
+<article><svg id="c13" viewBox="-60 -104 120 116"></svg><h3>Pepper</h3><p>The skunk. Any guard close to her, or to one of her past selves, is too woozy to see. They can still bump into you. Joins in room <span data-join="skunk"></span>.</p></article>
 <article><svg id="c2" viewBox="-70 -98 140 110"></svg><h3>Your past selves</h3><p>Save a run and it plays again beside you, holding doors and grabbing cheese. Don't bump into one.</p></article>
 <article><svg id="c3" viewBox="-60 -104 120 116"></svg><h3>Officer Honk</h3><p>Walks a beat with a torch. Guards can’t see your past selves, but they can see you. Never brush past one.</p></article>
 <article><svg id="c6" viewBox="-60 -104 120 116"></svg><h3>Professor Hoot</h3><p>Never leaves his perch. He turns a quarter circle at a time and sees further than any goose.</p></article>
-<article><svg id="c9" viewBox="-60 -104 120 116"></svg><h3>Inspector Whiskers</h3><p>Naps for three seconds, then wakes for two and looks all around at once. Shows up in room 18.</p></article>
-<article><svg id="c12" viewBox="-60 -104 120 116"></svg><h3>Constable Biscuit</h3><p>Follows your exact footsteps, five paces behind, and stops when you stop. Double back and you’ll meet him. Shows up in room 29.</p></article>
+<article><svg id="c9" viewBox="-60 -104 120 116"></svg><h3>Inspector Whiskers</h3><p>Naps for three seconds, then wakes for two and looks all around at once. Shows up in room <span data-join="cat"></span>.</p></article>
+<article><svg id="c12" viewBox="-60 -104 120 116"></svg><h3>Constable Biscuit</h3><p>Follows your exact footsteps, five paces behind, and stops when you stop. Double back and you’ll meet him. Shows up in room <span data-join="hound"></span>.</p></article>
+<article><svg id="c14" viewBox="-60 -104 120 116"></svg><h3>Sergeant Zip</h3><p>Honk’s cousin, on roller skates. Nearly twice as fast, but he never changes his loop. Shows up in room <span data-join="zip"></span>.</p></article>
 </div></section>
 </div>
 <main id="game" hidden>
@@ -189,86 +192,325 @@ const HZ=60,RAD=.3,SIGHT=3.3,HALF=.48;
 // tiles a second, and which plates each one is heavy enough to press
 const CREW={coon:{name:'Bandit',can:'All-rounder',speed:3.8,press:'abc'},mouse:{name:'Pip',can:'Fits mouse holes',speed:4.6,press:''},bear:{name:'Mabel',can:'Works heavy plates',speed:2.6,press:'abch'},
  frog:{name:'Lily',can:'Swims fountains',speed:3.6,press:'abc'},cham:{name:'Cleo',can:'Guards can’t see her',speed:3.2,press:'abc'},
- tort:{name:'Otis',can:'Laser-proof shell',speed:2.2,press:'abc'},bird:{name:'Jet',can:'Flies over belts, water',speed:4.4,press:''}};
+ tort:{name:'Otis',can:'Laser-proof shell',speed:2.2,press:'abc'},bird:{name:'Jet',can:'Flies over belts, water',speed:4.4,press:''},
+ skunk:{name:'Pepper',can:'Guards near her can’t see',speed:3.2,press:'abc'}};
 // belts move faster than anyone can run, so each one is a one-way street
 const BELT={'>':[1,0],'<':[-1,0],'^':[0,-1],v:[0,1]},PUSH=5;
 // > < ^ v belts, # wall, S vent, L cheese, abc plates, h heavy plate, ABCH doors they open, z pulsing laser, m mouse hole, w fountain water, Z laser that never goes dark
 // guards: a list of corners is a goose's beat, owl turns on the spot (or stares one way for good), cat naps then looks all round,
 // hound walks in the runner's own footsteps, TRAIL steps of .1 tile behind, and stops when they stop
-const TRAIL=50,GRACE=3*HZ; // no paradox in the first three seconds
+// 1 1 and 2 2 are pairs of cheese pipes: in at one end, out at the other. {zip:[corners]} is a goose on roller skates
+// WHIFF: any guard this close to Pepper, or to one of her past selves, sees nothing
+const WHIFF=2.3,TRAIL=50,GRACE=3*HZ; // no paradox in the first three seconds
 // soft rooms are for learning: bumping into a past self does no harm
 const LEVELS=[
-{name:'The welcome mat',time:20,max:1,hint:'The door only stays open while someone stands on its plate. Stand on it, save the run, and your past self will hold the door.',map:[
-'################','#......#.......#','#......#.......#','#......#.......#','#.S....A.....L.#','#......#.......#','#......#.......#','#...a..#.......#','#......#.......#','################'],geese:[]},
-{name:'Double cheddar',time:30,soft:1,max:2,hint:'Two doors in a row. Your second run can use the door your first run opened.',map:[
-'################','#..a..#....#...#','#.....#....#...#','#.....#....#.L.#','#.S...A....B...#','#.....#....#...#','#.....#..b.#...#','#.....#....#...#','#.....#....#...#','################'],geese:[]},
-{name:'Goose on duty',time:25,max:1,hint:'Officer Honk walks the same beat every loop. Wait for the tail feathers, then follow behind.',map:[
-'################','#....#.........#','#.S..#.........#','#....A..####...#','#....#..####...#','#....#..####...#','#..a.#..####.L.#','#....#.........#','#....#.........#','################'],geese:[[[7,2],[12,2],[12,7],[7,7]]]},
-{name:'Split shift',time:10,max:2,hint:'Ten seconds is too short for one raccoon. Cheese your past self grabs still counts.',map:[
-'################','#L....#..#....L#','#.....#..#.....#','#..####..####..#','#..............#','#......S.......#','#..####..####..#','#.....#..#.....#','#L....#..#....L#','################'],geese:[]},
-{name:'Laser brie',time:18,max:2,hint:'Red beams switch off for a moment, then come back. Cross while the emitters are dark.',map:[
-'################','#a..#.....z...L#','#...#.....z....#','#...#.....z....#','#.S.A.....######','#...#.........b#','#...#.....######','#...#.....B...L#','#...#.....B....#','################'],geese:[]},
-{name:'The big cheese',time:25,max:3,hint:'Three plates, two geese, one enormous cheese. Geese swing their torch round as they turn, and they can see through open doors. The top right corner by the cheese is a safe place to wait.',map:[
-'################','#..a#......#..c#','#...#......#...#','#...#......B...#','#.S.A......#####','#...#......C...#','#...#..##..#...#','#...#..##..#.L.#','#..b#......#...#','################'],geese:[[[6,5],[9,5],[9,8],[6,8]],[[12,8],[14,8]]]},
-{name:'Pip squeaks by',time:20,max:1,crew:['coon','mouse'],hint:'Meet Pip. Pip fits through mouse holes but is too light to press a plate. Pick who runs before you move.',map:[
-'################','#......#.......#','#......#.......#','#......A.......#','#.S....#....####','#......#....m.L#','#......#....####','#..a...#.......#','#......#......L#','################'],geese:[]},
-{name:'Heavy lifting',time:20,max:2,crew:['coon','mouse','bear'],hint:'Meet Mabel. She is slow, but only she can press the big lilac plate. This one takes the whole crew.',map:[
-'################','#.....#....#...#','#.....#....#.L.#','#.S...H....B...#','#.....#....#...#','#.....#..b.#####','#.....#....m..L#','#.....#....#####','#..h..#........#','################'],geese:[]},
-{name:'Night owl',time:22,max:3,crew:['coon','mouse','bear'],hint:'Professor Hoot never moves, but turns a quarter circle at a time and sees a long way. Move when the beam has just passed.',map:[
-'################','#...#......#..L#','#...#......#...#','#...#......A...#','#.S.H......#####','#...#......m..L#','#...#......#####','#...#......B...#','#h..#.a..b.#.L.#','################'],geese:[{owl:[8,4]}]},
-{name:'Mind the belt',time:20,max:1,hint:'Belts only go one way, and nobody can walk against them. Ride the top one in and the bottom one home.',map:[
-'################','#....######.#..#','#....>>>>>>.#..#','#....######.#..#','#.S..######.A.L#','#....######.#..#','#....<<<<<<.#..#','#..a.######.#..#','#....######.#..#','################'],geese:[]},
-{name:'Lasers and luggage',time:22,max:1,hint:'You can’t stop on a belt, so wait at its start. Step on just as the laser goes dark.',map:[
-'################','#....########..#','#.S..>>>z>>>>..#','#....########..#','#....########.L#','#....########..#','#..a.########..#','#....A..z..<<..#','#....########..#','################'],geese:[]},
-{name:'Oversized baggage',time:20,max:2,crew:['coon','bear'],hint:'A belt speeds Mabel up, but she can’t come back the way she went. That’s fine: her plate is at the end.',map:[
-'################','#.....>>>..#...#','#.....####.#...#','#.S...####h#.L.#','#.....######...#','#.....H....B...#','#.....#.########','#.....#v########','#.....#.>>>>>.b#','################'],geese:[]},
-{name:'Owl express',time:22,max:1,hint:'Belts are the fastest way past Professor Hoot. You can step off one sideways, halfway along.',map:[
-'################','#...#......#...#','#...>>>>>>>>...#','#...#......#...#','#.S.#......#.L.#','#...#......#...#','#...#......#...#','#...A<<<<<<<...#','#.a.#....L.#...#','################'],geese:[{owl:[8,4]}]},
-{name:'Night shift',time:22,max:3,crew:['coon','mouse','bear'],hint:'The belt lets everyone in, but nobody out. Mabel’s lilac plate opens the way home, so send her first.',map:[
-'################','#h<<<<<<...#..L#','#######....A...#','#.....>....#####','#.S...#....#####','#.....H....m..L#','#.....#....#####','#.....#.##.B...#','#.....#a##b#.L.#','################'],geese:[[[8,2],[9,2],[9,4],[8,4]]]},
-{name:'The grand gouda',time:24,max:3,crew:['coon','mouse','bear'],hint:'The last cheese and everything you’ve learned: Mabel’s door in, a door to the vault, and a door out behind a laser.',map:[
-'################','#....H>>>>.....#','#....#####.....#','#....#...##...##','#.S..#.L.B....c#','#....#...##...##','#....#####.....#','#....C<z<<.....#','#.h..#####....b#','################'],geese:[[[12,1],[12,5]]]},
-{name:'Lily takes a dip',time:20,max:1,crew:['coon','frog'],hint:'Meet Lily. She’s the only one who can swim, so she goes where there’s a fountain in the way.',map:[
-'################','#......#ww.....#','#......#ww.....#','#......#ww.....#','#.S....Aww...L.#','#......#ww.....#','#......#ww.....#','#...a..#ww.....#','#......#ww.....#','################'],geese:[]},
-{name:'Fountain court',time:22,max:2,crew:['coon','bear','frog'],hint:'One yellow plate across the water, one cheese across the water. Lily will be busy.',map:[
-'################','#....#www#.....#','#....wwwww...b.#','#....#www#.....#','#.S..###########','#....H...B...L.#','#....#...#######','#....#...#ww..L#','#.h..#...wwwww.#','################'],geese:[]},
-{name:'Cat nap',time:22,max:1,hint:'Meet Inspector Whiskers. He naps for three seconds, then wakes and looks all around. Cross while he snores.',map:[
-'################','#....###########','#....#.........#','#....#.........#','#.S..A.......L.#','#....#.........#','#.a..#...L.....#','#....###########','#....###########','################'],geese:[{cat:[9,4]}]},
-{name:'The stare',time:22,max:1,crew:['coon','cham'],hint:'Meet Cleo. Hoot is staring down this hall and won’t look away, but no guard can see Cleo. Just don’t let her touch one.',map:[
-'################','#.....######...#','#.....######.L.#','#.....######...#','#.S...A........#','#.....#........#','#.....##########','#..a..##########','#.....##########','################'],geese:[{owl:[13,4],stare:Math.PI}]},
-{name:'Cat by the pool',time:22,max:2,crew:['coon','frog'],hint:'Lily swims to the yellow plate, but Whiskers sleeps next to the pool. Wait in the water’s mouth until he nods off.',map:[
-'################','#...#ww......b.#','#...www........#','#...#ww........#','#.S.############','#...A......#...#','#...#......B.L.#','#...#.######...#','#.a.#.wwwwL#...#','################'],geese:[{cat:[9,2]}]},
-{name:'Blind spot',time:22,max:2,crew:['mouse','bear','cham'],hint:'Bandit has the night off. Mabel opens the hall, Cleo strolls past the owl, and Pip gets the cheese.',map:[
-'################','#....m...B...L.#','#....###########','#....#.........#','#.S..H.........#','#....#.........#','#....########..#','#....#####.....#','#.h..#####b....#','################'],geese:[{owl:[13,4],stare:Math.PI}]},
-{name:'Full house',time:26,max:2,crew:['coon','frog','cham'],hint:'All three guards are in tonight. Honk walks the hall, Hoot stares, Whiskers snoozes by the cheese.',map:[
-'################','#...#....#....L#','#...A....wwww..#','#...#....#######','#.S.#....B...L.#','#...#....#.....#','#...#....#######','#...#..........#','#.a.#.........b#','################'],geese:[[[6,1],[6,5]],{owl:[13,7],stare:Math.PI},{cat:[12,5]}]},
-{name:'Water works',time:26,max:3,crew:['coon','bear','frog'],hint:'The belts past the lilac door only run one way. Someone has to hold the blue door so Lily can ride out.',map:[
-'################','#....>>>z>>>..h#','#....###########','#....H....B....#','#.S..#....#..L.#','#....#....######','#....#....>>wwL#','#....########w##','#.a..A.<<z<<.wb#','################'],geese:[]},
-{name:'The last cheese',time:28,max:3,crew:['coon','mouse','bear','frog','cham'],hint:'The whole crew for the last two cheeses. Mabel, Lily and Cleo each hold a door, and Pip makes the getaway.',map:[
-'################','#...wwwwwwwww.c#','#...############','#...H......mB.L#','#.S.#......#####','#...#......C..L#','#...#......#####','#...#..........#','#.h.#.........b#','################'],geese:[{cat:[8,4]},{owl:[13,7],stare:Math.PI}]},
-{name:'Otis takes his time',time:24,max:1,crew:['coon','tort'],hint:'Meet Otis. Double beams never go dark, but they bounce right off his shell. He’s slow, so don’t dawdle.',map:[
-'################','#.....#..#.....#','#.....#..#.....#','#.....#..#.....#','#.S...A..Z...L.#','#.....#..Z.....#','#.....#..#.....#','#..a..#..#.....#','#.....#..#.....#','################'],geese:[]},
-{name:'Shell shock',time:26,max:2,crew:['coon','mouse','tort'],hint:'A single beam blinks, a double beam never does. Send Otis through the double one.',map:[
-'################','#....#....#...L#','#....#....B....#','#....A....######','#.S..#....Z...b#','#....#....######','#....#....#...L#','#....#....z....#','#.a..#....######','################'],geese:[]},
-{name:'Jet lag',time:20,max:1,crew:['coon','bird'],hint:'Meet Jet. Belts can’t carry someone who’s flying, so Jet goes any way at all. Too light for plates, though.',map:[
-'################','#......#<<<<...#','#......#<<<<...#','#......#<<<<...#','#.S....A<<<<.L.#','#......#<<<<...#','#......#<<<<...#','#...a..#<<<<...#','#......#<<<<..L#','################'],geese:[]},
-{name:'Headwind',time:24,max:2,crew:['coon','bear','bird'],hint:'Two plates at the end of one-way belts, one cheese up a belt running the wrong way. Mind the cat.',map:[
-'################','#....>>>>>>...h#','#....###########','#....H....<<<.L#','#.S..#....######','#....#....B...L#','#....###########','#....>>>>>>>..b#','#....###########','################'],geese:[{cat:[7,4]}]},
-{name:'Walkies',time:24,max:1,hint:'Meet Constable Biscuit. He follows your exact footsteps, a few paces behind, and stops when you stop. Never double back: walk a loop.',map:[
-'################','#....#.........#','#....#.###.###.#','#....#.###.###.#','#.S..A.........#','#....#.###.###.#','#.a..#.###.###L#','#....#.........#','#....###########','################'],geese:[{hound:1}]},
-{name:'Wet dog',time:26,max:2,crew:['coon','frog'],hint:'Biscuit is on the trail again. Give him a lap round the furniture before you head for a door.',map:[
-'################','#....#ww....b..#','#....wwwww.....#','#....#ww.......#','#.S..###########','#....A....#....#','#....#.##.B..L.#','#....#.##.#....#','#.a..#....#L...#','################'],geese:[{hound:1}]},
-{name:'Relay race',time:26,max:3,crew:['coon','bear','tort','bird'],hint:'Four runners, one after another: Mabel, Otis, Bandit, then Jet for the cheese. Each one opens the way for the next.',map:[
-'################','#....Z.......b.#','#....###########','#....H....<<<.L#','#.S..#....######','#....#....C...L#','#....###########','#....B>>z>>...c#','#.h..###########','################'],geese:[{owl:[7,4]}]},
-{name:'The big wheel',time:28,max:3,crew:['coon','frog','cham','tort','bird'],hint:'Water, lasers, a staring owl and a cat: there’s a job here for everyone. Jet flies the last leg.',map:[
-'################','#....wwwwwww..a#','#....###########','#....Z.......b.#','#.S..###########','#....A....B<<CL#','#....#....######','#....#L...######','#....#......c..#','################'],geese:[{cat:[8,6]},{owl:[14,8],stare:Math.PI}]}
+{id:0,name:'The welcome mat',time:20,help:1,max:1,hint:'The door only stays open while someone stands on its plate. Stand on it, save the run, and your past self will hold the door.',map:[
+'################','#......#.......#','#......#.......#','#......#.......#','#.S....A.....L.#',
+'#......#.......#','#......#.......#','#...a..#.......#','#......#.......#','################'],geese:[]},
+{id:1,name:'Double cheddar',time:30,soft:1,help:1,max:2,hint:'Two doors in a row. Your second run can use the door your first run opened.',map:[
+'################','#..a..#....#...#','#.....#....#...#','#.....#....#.L.#','#.S...A....B...#',
+'#.....#....#...#','#.....#..b.#...#','#.....#....#...#','#.....#....#...#','################'],geese:[]},
+{id:2,name:'Goose on duty',time:25,max:1,hint:'Officer Honk walks the same beat every loop. Wait for the tail feathers, then follow behind.',map:[
+'################','#....#.........#','#.S..#.........#','#....A..####...#','#....#..####...#',
+'#....#..####...#','#..a.#..####.L.#','#....#.........#','#....#.........#','################'],geese:[[[7,2],[12,2],[12,7],[7,7]]]},
+{id:3,name:'Split shift',time:10,max:2,hint:'Ten seconds is too short for one raccoon. Cheese your past self grabs still counts.',map:[
+'################','#L....#..#....L#','#.....#..#.....#','#..####..####..#','#..............#',
+'#......S.......#','#..####..####..#','#.....#..#.....#','#L....#..#....L#','################'],geese:[]},
+{id:9,name:'Mind the belt',time:20,help:1,max:1,hint:'Belts only go one way, and nobody can walk against them. Ride the top one in and the bottom one home.',map:[
+'################','#....######.#..#','#....>>>>>>.#..#','#....######.#..#','#.S..######.A.L#',
+'#....######.#..#','#....<<<<<<.#..#','#..a.######.#..#','#....######.#..#','################'],geese:[]},
+{id:12,name:'Owl express',time:22,help:1,max:1,hint:'Meet Professor Hoot. He never moves, but turns a quarter circle at a time and sees a long way. Belts are the fastest way past him.',map:[
+'################','#...#......#...#','#...>>>>>>>>...#','#...#......#...#','#.S.#......#.L.#',
+'#...#......#...#','#...#......#...#','#...A<<<<<<<...#','#.a.#....L.#...#','################'],geese:[{owl:[8,4]}]},
+{id:4,name:'Laser brie',time:18,max:2,hint:'Red beams switch off for a moment, then come back. Cross while the emitters are dark.',map:[
+'################','#a..#.....z...L#','#...#.....z....#','#...#.....z....#','#.S.A.....######',
+'#...#.........b#','#...#.....######','#...#.....B...L#','#...#.....B....#','################'],geese:[]},
+{id:10,name:'Lasers and luggage',time:22,help:1,max:1,hint:'You can’t stop on a belt, so wait at its start. Step on just as the laser goes dark.',map:[
+'################','#....########..#','#.S..>>>z>>>>..#','#....########..#','#....########.L#',
+'#....########..#','#..a.########..#','#....A..z..<<..#','#....########..#','################'],geese:[]},
+{id:6,name:'Pip squeaks by',time:20,help:1,max:1,crew:['coon','mouse'],hint:'Meet Pip. Pip fits through mouse holes but is too light to press a plate. Pick who runs before you move.',map:[
+'################','#......#.......#','#......#.......#','#......A.......#','#.S....#....####',
+'#......#....m.L#','#......#....####','#..a...#.......#','#......#......L#','################'],geese:[]},
+{id:24,name:'Otis takes his time',time:24,help:1,max:1,crew:['coon','tort'],hint:'Meet Otis. Double beams never go dark, but they bounce right off his shell. He’s slow, so don’t dawdle.',map:[
+'################','#.....#..#.....#','#.....#..#.....#','#.....#..#.....#','#.S...A..Z...L.#',
+'#.....#..Z.....#','#.....#..#.....#','#..a..#..#.....#','#.....#..#.....#','################'],geese:[]},
+{id:26,name:'Jet lag',time:20,help:1,max:1,crew:['coon','bird'],hint:'Meet Jet. Belts can’t carry someone who’s flying, so Jet goes any way at all. Too light for plates, though.',map:[
+'################','#......#<<<<...#','#......#<<<<...#','#......#<<<<...#','#.S....A<<<<.L.#',
+'#......#<<<<...#','#......#<<<<...#','#...a..#<<<<...#','#......#<<<<..L#','################'],geese:[]},
+{id:28,name:'Walkies',time:24,help:1,max:1,hint:'Meet Constable Biscuit. He follows your exact footsteps, a few paces behind, and stops when you stop. Never double back: walk a loop.',map:[
+'################','#....#.........#','#....#.###.###.#','#....#.###.###.#','#.S..A.........#',
+'#....#.###.###.#','#.a..#.###.###L#','#....#.........#','#....###########','################'],geese:[{hound:1}]},
+{id:17,name:'Cat nap',time:22,help:1,max:1,hint:'Meet Inspector Whiskers. He naps for three seconds, then wakes and looks all around. Cross while he snores.',map:[
+'################','#....###########','#....#.........#','#....#.........#','#.S..A.......L.#',
+'#....#.........#','#.a..#...L.....#','#....###########','#....###########','################'],geese:[{cat:[9,4]}]},
+{id:15,name:'Lily takes a dip',time:20,help:1,max:1,crew:['coon','frog'],hint:'Meet Lily. She’s the only one who can swim, so she goes where there’s a fountain in the way.',map:[
+'################','#......#ww.....#','#......#ww.....#','#......#ww.....#','#.S....Aww...L.#',
+'#......#ww.....#','#......#ww.....#','#...a..#ww.....#','#......#ww.....#','################'],geese:[]},
+{id:11,name:'Oversized baggage',time:20,help:1,max:2,crew:['coon','bear'],hint:'Meet Mabel. She’s slow, but only she can press the big lilac plate. The belt carries her one way, and her plate is at the end.',map:[
+'################','#.....>>>..#...#','#.....####.#...#','#.S...####h#.L.#','#.....######...#',
+'#.....H....B...#','#.....#.########','#.....#v########','#.....#.>>>>>.b#','################'],geese:[]},
+{id:16,name:'Fountain court',time:22,help:1,max:2,crew:['coon','bear','frog'],hint:'One yellow plate across the water, one cheese across the water. Lily will be busy.',map:[
+'################','#....#www#.....#','#....wwwww...b.#','#....#www#.....#','#.S..###########',
+'#....H...B...L.#','#....#...#######','#....#...#ww..L#','#.h..#...wwwww.#','################'],geese:[]},
+{id:25,name:'Shell shock',time:26,max:2,crew:['coon','mouse','tort'],hint:'A single beam blinks, a double beam never does. Send Otis through the double one.',map:[
+'################','#....#....#...L#','#....#....B....#','#....A....######','#.S..#....Z...b#',
+'#....#....######','#....#....#...L#','#....#....z....#','#.a..#....######','################'],geese:[]},
+{id:29,name:'Wet dog',time:26,max:2,crew:['coon','frog'],hint:'Biscuit is on the trail again. Give him a lap round the furniture before you head for a door.',map:[
+'################','#....#ww....b..#','#....wwwww.....#','#....#ww.......#','#.S..###########',
+'#....A....#....#','#....#.##.B..L.#','#....#.##.#....#','#.a..#....#L...#','################'],geese:[{hound:1}]},
+{id:7,name:'Heavy lifting',time:25,soft:1,help:1,max:2,crew:['coon','mouse','bear'],hint:'Mabel’s lilac door, then a yellow one, then a mouse hole. This one takes the whole crew.',map:[
+'################','#.....#....#...#','#.....#....#.L.#','#.S...H....B...#','#.....#....#...#',
+'#.....#..b.#####','#.....#....m..L#','#.....#....#####','#..h..#........#','################'],geese:[]},
+{id:20,name:'Blind spot',time:22,help:1,max:2,crew:['mouse','bear','cham'],hint:'Meet Cleo. No guard can see her, so she strolls past the staring owl. Mabel opens the hall, and Pip gets the cheese. Just don’t let Cleo touch a guard.',map:[
+'################','#....m...B...L.#','#....###########','#....#.........#','#.S..H.........#',
+'#....#.........#','#....########..#','#....#####.....#','#.h..#####b....#','################'],geese:[{owl:[13,4],stare:Math.PI}]},
+{id:18,name:'The stare',time:22,max:1,crew:['coon','cham'],hint:'Hoot is staring down this hall and won’t look away. Only Cleo can walk through his beam.',map:[
+'################','#.....######...#','#.....######.L.#','#.....######...#','#.S...A........#',
+'#.....#........#','#.....##########','#..a..##########','#.....##########','################'],geese:[{owl:[13,4],stare:Math.PI}]},
+{id:19,name:'Cat by the pool',time:22,max:2,crew:['coon','frog'],hint:'Lily swims to the yellow plate, but Whiskers sleeps next to the pool. Wait in the water’s mouth until he nods off.',map:[
+'################','#...#ww......b.#','#...www........#','#...#ww........#','#.S.############',
+'#...A......#...#','#...#......B.L.#','#...#.######...#','#.a.#.wwwwL#...#','################'],geese:[{cat:[9,2]}]},
+{id:5,name:'The big cheese',time:25,big:1,max:3,hint:'Three plates, two geese, one enormous cheese. Geese swing their torch round as they turn, and they can see through open doors. The top right corner by the cheese is a safe place to wait.',map:[
+'################','#..a#......#..c#','#...#......#...#','#...#......B...#','#.S.A......#####',
+'#...#......C...#','#...#..##..#...#','#...#..##..#.L.#','#..b#......#...#','################'],geese:[[[6,5],[9,5],[9,8],[6,8]],[[12,8],[14,8]]]},
+{id:22,name:'Water works',time:26,max:3,crew:['coon','bear','frog'],hint:'The belts past the lilac door only run one way. Someone has to hold the blue door so Lily can ride out.',map:[
+'################','#....>>>z>>>..h#','#....###########','#....H....B....#','#.S..#....#..L.#',
+'#....#....######','#....#....>>wwL#','#....########w##','#.a..A.<<z<<.wb#','################'],geese:[]},
+{id:30,name:'Relay race',time:36,big:1,max:3,crew:['coon','bear','tort','bird'],hint:'Four runners, one after another: Mabel, Otis, Bandit, then Jet for the cheese. Each one opens the way for the next.',map:[
+'################','#....Z.......b.#','#....###########','#....H....<<<.L#','#.S..#....######',
+'#....#....C...L#','#....###########','#....B>>z>>...c#','#.h..###########','################'],geese:[{cat:[7,4],lazy:1}]},
+{id:14,name:'The grand gouda',time:24,max:3,crew:['coon','mouse','bear'],hint:'Mabel’s door in, a door to the vault, and a door out behind a laser. Send the slowest runner first.',map:[
+'################','#....H>>>>.....#','#....#####.....#','#....#...##...##','#.S..#.L.B....c#',
+'#....#...##...##','#....#####.....#','#....C<z<<.....#','#.h..#####....b#','################'],geese:[[[12,1],[12,5]]]},
+{id:27,name:'Headwind',time:32,max:2,crew:['coon','bear','bird'],hint:'Two plates at the end of one-way belts, one cheese up a belt running the wrong way. Mind the cat.',map:[
+'################','#....>>>>>>...h#','#....###########','#....H....<<<.L#','#.S..#....######',
+'#....#....B...L#','#....###########','#....>>>>>>>..b#','#....###########','################'],geese:[{cat:[7,4]}]},
+{id:13,name:'Night shift',time:22,max:3,crew:['coon','mouse','bear'],hint:'The belt lets everyone in, but nobody out. Mabel’s lilac plate opens the way home, so send her first.',map:[
+'################','#h<<<<<<...#..L#','#######....A...#','#.....>....#####','#.S...#....#####',
+'#.....H....m..L#','#.....#....#####','#.....#.##.B...#','#.....#a##b#.L.#','################'],geese:[[[8,2],[9,2],[9,4],[8,4]]]},
+{id:23,name:'Everybody in',time:34,big:1,max:3,crew:['coon','mouse','bear','frog','cham'],hint:'A job for the whole crew. Mabel, Lily and Cleo each hold a door, and Pip makes the getaway.',map:[
+'################','#...wwwwwwwww.c#','#...############','#...H......mB.L#','#.S.#......#####',
+'#...#......C..L#','#...#......#####','#...#..........#','#.h.#.........b#','################'],geese:[{cat:[8,4],lazy:1},{owl:[13,7],stare:Math.PI}]},
+{id:8,name:'Night owl',time:28,max:3,crew:['coon','mouse','bear'],hint:'Hoot sees a long way. Move when his beam has just swung past.',map:[
+'################','#...#......#..L#','#...#......#...#','#...#......A...#','#.S.H......#####',
+'#...#......m..L#','#...#......#####','#...#......B...#','#h..#.a..b.#.L.#','################'],geese:[{owl:[8,4],lazy:1}]},
+{id:31,name:'The big wheel',time:28,big:1,max:3,crew:['coon','frog','cham','tort','bird'],hint:'Water, lasers, a staring owl and a cat: there’s a job here for everyone. Jet flies the last leg.',map:[
+'################','#....wwwwwww..a#','#....###########','#....Z.......b.#','#.S..###########',
+'#....A....B<<CL#','#....#....######','#....#L...######','#....#......c..#','################'],geese:[{cat:[8,6]},{owl:[14,8],stare:Math.PI}]},
+{id:21,name:'Full house',time:32,big:1,max:2,crew:['coon','frog','cham'],hint:'All three guards are in tonight. Honk walks the hall, Hoot stares, Whiskers snoozes by the cheese.',map:[
+'################','#...#....#....L#','#...A....wwww..#','#...#....#######','#.S.#....B...L.#',
+'#...#....#.....#','#...#....#######','#...#..........#','#.a.#.........b#','################'],geese:[[[6,1],[6,5]],{owl:[13,7],stare:Math.PI},{cat:[12,5],lazy:1}]},
+{id:100,name:'Pipe dream',time:21,help:1,max:1,hint:'Cheese pipes! Hop in one end and pop out of the other. Matching colours are joined up, and they work both ways.',map:[
+'################','#...........#..#','#.....S.....A.L#','#..........1####','#.a.........A..#',
+'##########A##..#','#........A.1#..#','#........#..#..#','#L.......#..#..#','################'],geese:[]},
+{id:101,name:'Round the bend',time:20,max:2,hint:'Pipes work both ways, and matching colours are joined up. Two doors, two past selves. Which one do you need first?',map:[
+'################','#....c.#.......#','#......#....##.#','#......#.......#','#.....1#...1...#',
+'#......##B####B#','#.S....C...b#..#','#......#....#..#','#......#....#.L#','################'],geese:[]},
+{id:102,name:'In one end',time:20,max:2,hint:'A pipe can be a short cut or a trap. Check where it comes out. Save quick runs, because your past selves copy every pause.',map:[
+'################','#c.a..#.....#L.#','#....S#.....#..#','#.....C....1##C#','####A########1.#',
+'#...........#.L#','#......L##..#A##','#...........A..#','#...........#..#','################'],geese:[]},
+{id:103,name:'Pop goes the raccoon',time:20,max:1,hint:'Follow the colours: every pipe comes out at its twin. One past self is enough here. Where should they stand?',map:[
+'################','#......#.....12#','#......A.......#','#......#..L..a.#','#......####A####',
+'#......#.L..#..#','#....S.#.1..#L.#','#......#.2..#..#','#...........A..#','################'],geese:[]},
+{id:104,name:'Plumbers only',time:22,max:3,hint:'Pipes work both ways, and matching colours are joined up. Three runs to save. Work out the order before anyone moves.',map:[
+'################','#L1#......B....#','#c.B......#....#','##C#......#....#','#L.#...##.#...L#',
+'#..#......######','#########C#1...#','#....a....A....#','#b......S.#....#','################'],geese:[]},
+{id:105,name:'The long way down',time:20,max:1,hint:'Stay behind the goose and out of the torchlight. Look for the plate first, then the door it opens.',map:[
+'################','#..............#','#S.#....1.....L#','#..######A######','#..A...........#',
+'##A#.##.1......#','#..#...........#','#L.#...........#','#..#.....a.....#','################'],geese:[[[4,4],[14,4],[14,6],[4,6]],[[4,4],[13,4]]]},
+{id:106,name:'Orange to orange',time:21,max:1,hint:'A pipe can be a short cut or a trap. Check where it comes out. One past self is enough here. Where should they stand?',map:[
+'################','#L....A.....#..#','#.....#.L......#','#########A###A##','#.....#........#',
+'#.....#a......L#','#.....#.....##.#','#S....#........#','#.1...A.....1..#','################'],geese:[]},
+{id:107,name:'Under the museum',time:20,big:1,max:1,crew:['coon','mouse'],hint:'Geese swing their torch round as they turn, so give them room at the corners. If there’s a mouse hole, Pip has a job to do.',map:[
+'################','#..........#...#','#.....L....#...#','##########m##C##','#..........#...#',
+'#..........C..1#','#.......S..#v###','#....c.....#.L.#','#..........C.1.#','################'],geese:[[[1,2],[10,2]]]},
+{id:108,name:'Roller goose',time:20,help:1,max:1,hint:'Meet Sergeant Zip, a goose on roller skates. He’s nearly twice as fast as Honk, but his loop never changes. Go just after he passes.',map:[
+'################','#a..#...#......#','#.S.A...#...L..#','#A#######......#','#.......#.##...#',
+'#.......A......#','#.......#A######','#..............#','#.......#......#','################'],geese:[{zip:[[1,8],[7,8],[7,4],[1,4]]}]},
+{id:109,name:'Mind the skates',time:23,max:1,hint:'Sergeant Zip is quick, so follow close behind him, not in front. Look for the plate first, then the door it opens.',map:[
+'################','#......a.S.#L..#','#..........#...#','###A########...#','#....#.....A...#',
+'#....A.....#...#','#....#.....#...#','#....#..##.#...#','#....#.....#...#','################'],geese:[{zip:[[1,4],[4,4],[4,7],[1,7]]}]},
+{id:110,name:'Zip zip',time:20,max:2,hint:'Count Zip’s lap once, then go right after he passes. Two doors, two past selves. Which one do you need first?',map:[
+'################','#..b.....#L....#','#........#.....#','#........####B##','#........#.....#',
+'#...a....#...L.#','#........#B#####','#......S.A.....#','#........#.....#','################'],geese:[{zip:[[10,8],[14,8]]}]},
+{id:111,name:'Slow down, Sergeant',time:26,max:1,hint:'Zip never changes his loop. Watch it once before you run. One past self is enough here. Where should they stand?',map:[
+'################','#.....A...z....#','#.....#L..#....#','#.....#...#....#','#.....########A#',
+'#.....#........#','#..S..#........#','#.........a....#','#.....#........#','################'],geese:[{zip:[[7,5],[7,8]]}]},
+{id:112,name:'Rink after dark',time:23,max:3,hint:'Sergeant Zip is quick, so follow close behind him, not in front. Every door needs somebody on its plate. Count them first.',map:[
+'################','#....#.....#..b#','#.S..B...L.C...#','#...a##.#####B##','#..c.#...#.....#',
+'####C#...#L....#','#....###A#.....#','#....#...#.....#','#....A...#.....#','################'],geese:[{zip:[[6,4],[8,4],[8,5],[6,5]]}]},
+{id:113,name:'Two laps to go',time:21,max:1,hint:'Count Zip’s lap once, then go right after he passes. Look for the plate first, then the door it opens.',map:[
+'################','#.......#.L....#','#.......#......#','#.a.....A......#','#.......###A####',
+'#S.............#','#.......#......#','#.......#......#','#.......#......#','################'],geese:[{zip:[[9,6],[14,6]]},{owl:[14,3]},{cat:[7,3],lazy:1}]},
+{id:114,name:'Wheels of cheese',time:22,max:1,crew:['bear','mouse'],hint:'Zip never changes his loop. Watch it once before you run. Pip can’t press plates, so someone has to open the way for him.',map:[
+'################','#.........#....#','#.........H....#','#S.....h..#H####','#.........#....#',
+'#.........##m###','#.........#....#','#.........#....#','#.........#..L.#','################'],geese:[{zip:[[11,4],[14,4]]},{owl:[9,7]}]},
+{id:115,name:'Fast lane',time:24,max:1,crew:['coon','mouse'],hint:'Sergeant Zip is quick, so follow close behind him, not in front. If there’s a mouse hole, Pip has a job to do.',map:[
+'################','#.....#...#....#','#.S...#...#....#','#.....#.L.#C####','#.....#...m....#',
+'#.c...#...#....#','#.....#####C####','#.....C........#','#.....#........#','################'],geese:[{zip:[[11,2],[14,2]]},[[14,7],[14,8],[7,8],[7,7]]]},
+{id:116,name:'No running in the halls',time:20,max:1,crew:['bear','mouse'],hint:'Count Zip’s lap once, then go right after he passes. Pip can’t press plates, so someone has to open the way for him.',map:[
+'################','#........#.....#','#........#.....#','#........z.....#','#####H#m########',
+'#.....#.L#.....#','#.....#..#.....#','#.....#..H..##.#','#S...h#..#.....#','################'],geese:[{zip:[[1,1],[8,1],[8,3],[1,3]]},{cat:[4,5],lazy:1},{zip:[[8,1],[1,1],[1,3],[8,3]]}]},
+{id:117,name:'The grand prix',time:26,big:1,max:1,hint:'Zip never changes his loop. Watch it once before you run. One past self is enough here. Where should they stand?',map:[
+'################','#......C...#...#','#S.....#...#...#','#......#...#.L.#','#...c..#...#...#',
+'#......##C##C###','###C####.......#','#......#.......#','#......#.......#','################'],geese:[{zip:[[1,7],[6,7]]},{zip:[[10,8],[10,6]]}]},
+{id:118,name:'Something in the air',time:22,help:1,max:1,crew:['skunk'],hint:'Meet Pepper. Any guard near her is too woozy to see, so she can stroll right past. Her past selves have the same effect, but touching a guard still gets you caught.',map:[
+'################','#..b.....#.....#','#...S....#.....#','#........#.....#','###B###B##.....#',
+'#....#...##B####','#...L#...B.....#','#....#...#.....#','#....#...#....L#','################'],geese:[[[10,3],[14,3]]]},
+{id:119,name:'Hold your nose',time:20,max:2,crew:['coon','skunk'],hint:'The staring owl never looks away. Find a way round, or send someone he can’t see. Leave Pepper’s past self beside the guard and he won’t see a thing.',map:[
+'################','#b.S....c#.....#','##C#######.....#','#......L.C.....#','####B#####.....#',
+'#........#.....#','#........#..##.#','#.L......#.....#','#........#.....#','################'],geese:[{owl:[1,3],stare:0},{owl:[8,3],stare:Math.PI}]},
+{id:120,name:'Pepper pays a visit',time:26,max:1,crew:['coon','skunk'],hint:'Whiskers naps for three seconds, then looks all around. Cross while he snores. Get Pepper close to the guard first. Everyone else can stroll by.',map:[
+'################','#.....#...#....#','#S....#...#....#','#b....#...B....#','#####B###B#....#',
+'#.........##.###','######B####....#','#.........#....#','#....L....B....#','################'],geese:[{owl:[1,5],stare:0},{cat:[6,7]}]},
+{id:121,name:'Eau de owl',time:24,max:2,crew:['coon','skunk'],hint:'Never touch the cat, even when he’s asleep. Pepper’s cloud works through walls too.',map:[
+'################','#.S....A...#...#','#.....a#...A...#','#......#...#...#','####A###b..#...#',
+'#......#########','#......#.L.....#','#.##...######B##','#......B.......#','################'],geese:[{owl:[8,6],stare:0},{cat:[14,6]}]},
+{id:122,name:'Sniff test',time:20,max:3,crew:['coon','skunk'],hint:'Get ready while Whiskers is awake, and go the moment he nods off. Leave Pepper’s past self beside the guard and he won’t see a thing.',map:[
+'################','#......#....#..#','#......#....#..#','#..S.a.##C###B##','#......A.......#',
+'#......#.......#','##A#B###c......#','#..#...####A####','#..#.L.#.....b.#','################'],geese:[{owl:[8,8],stare:0},{owl:[10,2]},{cat:[1,8]}]},
+{id:123,name:'Woozy watch',time:26,max:1,crew:['skunk','frog'],hint:'Sergeant Zip is quick, so follow close behind him, not in front. Get Pepper close to the guard first. Everyone else can stroll by.',map:[
+'################','#.......#..#...#','#.......B..#...#','#.......##B###B#','#.......#......#',
+'#########......#','#b.....S#####w##','######w##.....L#','#.......B......#','################'],geese:[[[1,8],[7,8]],{owl:[1,8],stare:0},{zip:[[9,8],[9,7],[14,7],[14,8]]}]},
+{id:124,name:'Air freshener',time:23,max:1,crew:['coon','skunk'],hint:'Count Zip’s lap once, then go right after he passes. Pepper’s cloud works through walls too.',map:[
+'################','#........C...L.#','#######C##.....#','#........#######','####C#####.....#',
+'#c.......C.....#','#........##C####','#S.......#.....#','#........#.....#','################'],geese:[{owl:[2,1]},{owl:[1,3],stare:0},{zip:[[1,3],[8,3]]},[[6,5],[6,8]]]},
+{id:125,name:'Clear the room',time:23,max:3,crew:['skunk','bear'],hint:'That owl won’t blink. Who can get past him? Leave Pepper’s past self beside the guard and he won’t see a thing.',map:[
+'################','#..a.A......#..#','#...S#......#..#','###H##b##...#..#','#....#......B..#',
+'#....##B##H#####','#H####...#.....#','#....#...#.....#','#...L#.h.#.....#','################'],geese:[{owl:[6,4],stare:0},[[1,8],[4,8]]]},
+{id:126,name:'What is that smell?',time:21,max:3,crew:['skunk','bear'],hint:'The staring owl never looks away. Find a way round, or send someone he can’t see. Get Pepper close to the guard first. Everyone else can stroll by.',map:[
+'################','#....S#..#.....#','#..h..H..#.....#','#A#####H####B###','#..#.b...#a....#',
+'#..#.....#.....#','#..#.....#.....#','#.L#.....#..##.#','#..#.....B.....#','################'],geese:[{owl:[4,5],stare:0}]},
+{id:127,name:'The big stink',time:28,big:1,max:1,crew:['coon','skunk'],hint:'Whiskers naps for three seconds, then looks all around. Cross while he snores. Pepper’s cloud works through walls too.',map:[
+'################','#........#.....#','#........#.....#','###A######A#####','#........A.....#',
+'##A#######.##..#','#a..S#...#.....#','#....#...A.....#','#....#..L#.....#','################'],geese:[{owl:[1,4],stare:0},{cat:[10,1]},[[10,4],[10,8]]]},
+{id:128,name:'Handle with care',time:20,help:1,max:1,crew:['bear','frog'],hint:'Watch the goose walk one full beat before you move. Only a swimmer gets across the water. Plan what Lily should do there.',map:[
+'################','#........#.L...#','#........#.....#','#........###H###','#........#.....#',
+'#S.......w.....#','#.....h..#H#####','##########.....#','#........w.....#','################'],geese:[[[10,8],[14,8]]]},
+{id:129,name:'This way up',time:20,max:2,hint:'Never touch the cat, even when he’s asleep. Save quick runs, because your past selves copy every pause.',map:[
+'################','#b.#.......#...#','#.a#.L.....#...#','#S.B.......B...#','#####B##A#######',
+'#......#...#...#','#......#...#...#','#......#...z...#','#......#...#L..#','################'],geese:[{cat:[4,6]}]},
+{id:130,name:'Express delivery',time:25,max:2,hint:'Zip never changes his loop. Watch it once before you run. Two doors, two past selves. Which one do you need first?',map:[
+'################','#S......#......#','#.......#......#','#...b...######A#','#.......#.L....#',
+'#......a#......#','####B#########B#','#.......A...B..#','#.......#...#..#','################'],geese:[{zip:[[9,1],[14,1],[14,2],[9,2]]}]},
+{id:131,name:'Lost luggage',time:28,max:2,hint:'Stay behind the goose and out of the torchlight. Save quick runs, because your past selves copy every pause.',map:[
+'################','#.....#........#','#.....B........#','##A####........#','#.....#........#',
+'#...L.#........#','#############B##','#aS...A........#','#....b#........#','################'],geese:[[[7,3],[14,3]]]},
+{id:132,name:'Any way out',time:22,max:1,crew:['bear','frog'],hint:'Geese swing their torch round as they turn, so give them room at the corners. Lily goes where there’s water in the way.',map:[
+'################','#....S#........#','#.....#........#','#.....H....##..#','#.....#........#',
+'#.....#........#','#.....##w#####H#','#.....#...#....#','#....h#L..#....#','################'],geese:[[[7,3],[10,3]]]},
+{id:133,name:'Return to sender',time:20,max:1,hint:'Sergeant Zip is quick, so follow close behind him, not in front. Look for the plate first, then the door it opens.',map:[
+'################','#.........#....#','#.........#....#','#.......a.#....#','#.S.......A....#',
+'#.........###.##','##A########....#','#...#.....#....#','#...A.....A.L..#','################'],geese:[{zip:[[5,8],[9,8]]},{zip:[[5,1],[5,5]]}]},
+{id:134,name:'Fragile',time:23,max:1,crew:['bear','frog'],hint:'Watch the goose walk one full beat before you move. Only a swimmer gets across the water. Plan what Lily should do there.',map:[
+'################','#h..H..........#','#..S############','#...w..........#','#...###H########',
+'#...#....#.....#','##w##....#.##..#','#...#....w.....#','#...#L...#.....#','################'],geese:[[[7,5],[7,8]]]},
+{id:135,name:'Heavy load',time:21,max:1,hint:'Stay behind the goose and out of the torchlight. One past self is enough here. Where should they stand?',map:[
+'################','#....#.....#...#','#....#.....#.L.#','#....#.....#C###','###C######C#...#',
+'#...S......#...#','#...c......C...#','#..........#...#','#..........#...#','################'],geese:[[[12,4],[14,4]]]},
+{id:136,name:'Wrong address',time:26,max:1,hint:'Count Zip’s lap once, then go right after he passes. Look for the plate first, then the door it opens.',map:[
+'################','#...S...#...#.L#','#..b....B...#..#','###########B#..#','#...........#..#',
+'#...........#..#','#.##........#..#','#...........#..#','#...........B..#','################'],geese:[{zip:[[11,8],[11,4]]}]},
+{id:137,name:'Last van out',time:24,big:1,max:1,hint:'Biscuit walks in your footsteps. Make a loop before you turn back. One past self is enough here. Where should they stand?',map:[
+'################','#...........#..#','#...........C..#','#S.....c....#..#','#############..#',
+'#...........C..#','#......##...#..#','#...........#..#','#.....L.....#..#','################'],geese:[{hound:1}]},
+{id:138,name:'Night school',time:26,help:1,max:1,crew:['cham','bear'],hint:'That owl won’t blink. Who can get past him? Cleo can walk through any torchlight.',map:[
+'################','#..#..H........#','#.h#..#........#','#.S##H##########','#..#...........#',
+'#..##########H##','#..#.L.........#','#..########H####','#..H...L.......#','################'],geese:[{owl:[4,6],stare:0}]},
+{id:139,name:'Do not wake',time:22,max:1,hint:'Hoot turns a quarter circle at a time. Move just after the beam swings past. Look for the plate first, then the door it opens.',map:[
+'################','#.....a#.......#','#......#....L..#','#......######A##','#......#.......#',
+'#S.....A.......#','#......##A######','#......#.......#','#......#.......#','################'],geese:[[[8,7],[14,7]],{owl:[11,5]}]},
+{id:140,name:'Eyes everywhere',time:20,max:2,crew:['coon','skunk'],hint:'The staring owl never looks away. Find a way round, or send someone he can’t see. Leave Pepper’s past self beside the guard and he won’t see a thing.',map:[
+'################','#.....#........#','#.....#........#','#.....A........#','#.....#####C####',
+'#######.....L..#','#.....###A######','#...c.#a.......#','#S....C...L....#','################'],geese:[{owl:[7,5],stare:0}]},
+{id:141,name:'Cat burglars',time:20,max:2,hint:'Zip never changes his loop. Watch it once before you run. Two doors, two past selves. Which one do you need first?',map:[
+'################','#......#.....L.#','#....S.A.......#','#......#.......#','#......#..##...#',
+'#.....a#.......#','#......######B##','#......#......L#','#.....b#.......#','################'],geese:[{zip:[[8,7],[14,7]]},{cat:[10,1]}]},
+{id:142,name:'Midnight snack',time:20,max:1,crew:['coon','bird'],hint:'Get ready while Whiskers is awake, and go the moment he nods off. Jet ignores belts and water, but can’t press plates.',map:[
+'################','#.........#....#','#S........#....#','#...........a..#','#.........#w####',
+'#.........A....#','#########A######','#.........#.L..#','#.........w....#','################'],geese:[[[11,8],[14,8]],{cat:[11,5],lazy:1},[[9,5],[1,5]]]},
+{id:143,name:'Owl be watching',time:20,max:1,hint:'Sergeant Zip is quick, so follow close behind him, not in front. One past self is enough here. Where should they stand?',map:[
+'################','#....C...L.....#','#...S#.........#','#....#########C#','#....#......c..#',
+'#....#.........#','#....#....##...#','#..............#','#....#..L......#','################'],geese:[{zip:[[6,1],[14,1]]},{cat:[9,2]}]},
+{id:144,name:'Tiptoe',time:25,max:2,hint:'Whiskers naps for three seconds, then looks all around. Cross while he snores. Save quick runs, because your past selves copy every pause.',map:[
+'################','#..#.....#.....#','#..B.....#.....#','#..#.##..#.....#','#.L#.....##B####',
+'#..#.>>>.A.....#','##########.....#','#S....a..#.##..#','#...b....A.....#','################'],geese:[{owl:[13,2]},[[10,3],[14,3],[14,1],[10,1]],[[8,1],[8,5]],{cat:[6,2]}]},
+{id:145,name:'Blink and run',time:26,max:1,crew:['cham','bear'],hint:'Never touch the cat, even when he’s asleep. Guards can’t see Cleo, so let her go where the light is.',map:[
+'################','#..Sh....#.....#','#####H####.....#','#........###H###','##H#######....L#',
+'#........H.....#','#........#####H#','#....##..#.....#','#........#.....#','################'],geese:[{owl:[8,3],stare:Math.PI},{cat:[6,5]}]},
+{id:146,name:'The long stare',time:21,max:2,hint:'Follow Hoot’s beam round and it will never catch you. Two doors, two past selves. Which one do you need first?',map:[
+'################','#..cb#...B.....#','#.S..#...#.....#','####B#####.....#','#....#...C.##..#',
+'#....#L..#.....#','#....###B#######','#....C.L.......#','#....#.........#','################'],geese:[{owl:[10,4]},[[1,4],[4,4]]]},
+{id:147,name:'Pitch black',time:28,big:1,max:2,hint:'Get ready while Whiskers is awake, and go the moment he nods off. Save quick runs, because your past selves copy every pause.',map:[
+'################','#.L....#.......#','#......B.......#','########.......#','#......#.##....#',
+'#......A.......#','###A##########A#','#.a....B.......#','#.b...S#....#..#','################'],geese:[{cat:[8,1]},[[6,5],[1,5]]]},
+{id:148,name:'Red alert',time:20,help:1,max:1,crew:['cham','bear'],hint:'That owl won’t blink. Who can get past him? Cleo can walk through any torchlight.',map:[
+'################','#...#..........#','#.Sh#..........#','#H###..........#','#...H..........#',
+'#...#......##..#','#...#..........#','#...###H########','#.........L....#','################'],geese:[{owl:[14,8],stare:Math.PI},{owl:[5,8],stare:0}]},
+{id:149,name:'Double locked',time:20,max:2,hint:'Hoot sees a long way, but only one way at a time. Two doors, two past selves. Which one do you need first?',map:[
+'################','#...........#a.#','#...........#..#','#.......S...#..#','#...........#.L#',
+'#...........B..#','#...........##A#','#..b........A..#','#...........#L.#','################'],geese:[{owl:[11,3],lazy:1}]},
+{id:150,name:'Camera shy',time:22,max:1,hint:'Count Zip’s lap once, then go right after he passes. Look for the plate first, then the door it opens.',map:[
+'################','#......C.......#','#......#.......#','#......#.......#','#......##C###C##',
+'#......#...#...#','#......#.L.C...#','#.....c#...#...#','#...S..#...#...#','################'],geese:[{zip:[[8,3],[14,3]]},{zip:[[8,3],[8,1],[14,1],[14,3]]}]},
+{id:151,name:'The guard room',time:20,max:3,hint:'Geese swing their torch round as they turn, so give them room at the corners. Three runs to save. Work out the order before anyone moves.',map:[
+'################','#.c....#L..#...#','#......#...A...#','####A#########B#','#..........#...#',
+'#b...S.....C...#','#..........###B#','#....a.....#...#','#..........#...#','################'],geese:[[[8,1],[10,1],[10,2],[8,2]]]},
+{id:152,name:'No loitering',time:23,max:3,hint:'Watch the goose walk one full beat before you move. Cheese your past self grabs still counts, so share it out.',map:[
+'################','#...#..........#','#a..#.......L..#','#b.S#B########A#','##A##.<<<<.#...#',
+'#...>......#L..#','############...#','#...#......#...#','#...A......A...#','################'],geese:[[[13,2],[5,2]]]},
+{id:153,name:'Sharp corners',time:22,max:2,hint:'Zip never changes his loop. Watch it once before you run. Save quick runs, because your past selves copy every pause.',map:[
+'################','#...b..#.L#....#','#..S..c#..#....#','#......##B#C####','##C#####.......#',
+'#..#...#.......#','#..#...C....##.#','#..B...#.......#','#..#...#.......#','################'],geese:[{zip:[[8,8],[14,8]]},[[4,8],[4,7],[6,7],[6,8]]]},
+{id:154,name:'Triple check',time:20,max:1,crew:['coon','bird'],hint:'Whiskers naps for three seconds, then looks all around. Cross while he snores. Let Jet do the flying and someone else do the standing.',map:[
+'################','#.........#....#','#.S.......#....#','#.........#....#','#.........B....#',
+'#........b#....#','#^#########....#','#..L#....L#....#','#...B.....>....#','################'],geese:[{cat:[13,3]},[[9,8],[5,8]]]},
+{id:155,name:'Code cheddar',time:24,max:1,crew:['mouse','bear'],hint:'Never touch the cat, even when he’s asleep. If there’s a mouse hole, Pip has a job to do.',map:[
+'################','#S...#.........#','#.............h#','##H###.........#','#....#...##....#',
+'#....H.........#','#....###########','#....#.........#','#....m......L..#','################'],geese:[{cat:[1,7]},[[6,1],[6,5]]]},
+{id:156,name:'No way through',time:21,max:1,hint:'Sergeant Zip is quick, so follow close behind him, not in front. One past self is enough here. Where should they stand?',map:[
+'################','#.......#......#','#S......B......#','#.......#B######','#.......#......#',
+'#.......#......#','#...b...#.L....#','#.......#..##..#','#.......#......#','################'],geese:[{zip:[[9,2],[14,2]]},{cat:[9,7]},{owl:[11,6]}]},
+{id:157,name:'The inner vault',time:23,big:1,max:1,hint:'Get ready while Whiskers is awake, and go the moment he nods off. Look for the plate first, then the door it opens.',map:[
+'################','#..L..#........#','#.....#........#','#..##.B.##.....#','#.....#........#',
+'###B###........#','#S....#####B####','#...........L..#','#.....#......b.#','################'],geese:[[[7,4],[14,4]],{cat:[4,6]}]},
+{id:158,name:'The plan',time:20,help:1,max:2,hint:'Hoot turns a quarter circle at a time. Move just after the beam swings past. Two doors, two past selves. Which one do you need first?',map:[
+'################','#.....#......L.#','#.....#........#','###B###........#','#.....#######B##',
+'#.....B.....C..#','#######c##L.#..#','#S..b.B.....#..#','#.....#.....#..#','################'],geese:[{owl:[14,3],lazy:1}]},
+{id:159,name:'Synchronised sneaking',time:22,max:1,crew:['coon','mouse'],hint:'Whiskers naps for three seconds, then looks all around. Cross while he snores. Pip can’t press plates, so someone has to open the way for him.',map:[
+'################','#....#...m.....#','#....#...#..##.#','#....#...#.....#','#....#...#.....#',
+'####B#B#####B###','#........#....L#','#...S....#.....#','#.....b..#.....#','################'],geese:[[[1,1],[4,1]],{owl:[13,4]},{cat:[12,3]}]},
+{id:160,name:'All paws on deck',time:20,max:2,crew:['coon','mouse'],hint:'Never touch the cat, even when he’s asleep. If there’s a mouse hole, Pip has a job to do.',map:[
+'################','#......A.......#','#...L..###m#####','#......#.....L.#','#B##############',
+'#....a.#.......#','#......A.##....#','#....b.#.......#','#...S..#.......#','################'],geese:[{cat:[3,2]}]},
+{id:161,name:'Cheese and chaos',time:20,max:2,crew:['coon','mouse'],hint:'Follow Hoot’s beam round and it will never catch you. Pip can’t press plates, so someone has to open the way for him.',map:[
+'################','#...L.#........#','#.....C........#','#.....#........#','#########m######',
+'#.....#........#','#.....A.....##.#','#...S.#........#','#..a.c#........#','################'],geese:[{owl:[13,2]},[[7,5],[14,5]],[[5,2],[1,2]]]},
+{id:162,name:'Clockwork crew',time:25,max:1,crew:['cham','bear'],hint:'Get ready while Whiskers is awake, and go the moment he nods off. Guards can’t see Cleo, so let her go where the light is.',map:[
+'################','#....#.....#...#','#....H..##.#...#','#....#.....#...#','#....#.....#...#',
+'#....####H####H#','#S...#.........#','#....######H####','#..h..........L#','################'],geese:[{owl:[6,8],stare:0},{cat:[7,4]},[[4,2],[1,2]],[[10,3],[6,3]]]},
+{id:163,name:'Four steps ahead',time:23,max:1,crew:['coon','mouse'],hint:'Whiskers naps for three seconds, then looks all around. Cross while he snores. If there’s a mouse hole, Pip has a job to do.',map:[
+'################','#.........m....#','######B####....#','#....S...b######','########m##....#',
+'#.........#....#','#######B####^###','#.........m...L#','#.........#....#','################'],geese:[[[1,7],[9,7],[9,8],[1,8]],{owl:[1,1],stare:0},[[1,5],[9,5]],{cat:[9,8],lazy:1}]},
+{id:164,name:'Nearly there',time:21,max:1,crew:['coon','bird'],hint:'Never touch the cat, even when he’s asleep. Jet ignores belts and water, but can’t press plates.',map:[
+'################','#..........#...#','#..........w...#','#..........#..L#','########B###...#',
+'#........b.#...#','#S.........#...#','#..........#...#','#..........#...#','################'],geese:[[[1,3],[10,3]],{cat:[13,4]},{cat:[4,6],lazy:1}]},
+{id:165,name:'The final corridor',time:23,max:1,crew:['frog','bear'],hint:'Hoot sees a long way, but only one way at a time. Lily goes where there’s water in the way.',map:[
+'################','#.....#........#','#...h.#.....L..#','#..S..#........#','#.....#........#',
+'#.....#H########','#H#####........#','#www..#........#','#www..H........#','################'],geese:[{owl:[4,8]}]},
+{id:166,name:'One last job',time:20,max:2,hint:'Get ready while Whiskers is awake, and go the moment he nods off. Save quick runs, because your past selves copy every pause.',map:[
+'################','#...A..........#','#..S#..........#','#..b#.....##...#','#...#..........#',
+'###B#..........#','#...#..........#','#...#..........#','#aL.#...L......#','################'],geese:[{cat:[13,4]},{owl:[7,5],lazy:1},{cat:[5,8],lazy:1},[[14,7],[14,4],[5,4],[5,7]]]},
+{id:167,name:'The great cheese robbery',time:20,big:1,max:2,crew:['coon','mouse'],hint:'Whiskers naps for three seconds, then looks all around. Cross while he snores. Pip can’t press plates, so someone has to open the way for him.',map:[
+'################','#....b..#...m..#','#.Sa....#L..#..#','#.......##m#####','###B#####......#',
+'#.......A......#','#.......##A#####','#..##...#......#','#.....L.#......#','################'],geese:[{owl:[13,5]},{cat:[12,8]},{cat:[6,7],lazy:1}]}
 ];
 const laserOn=t=>(t/HZ)%2.6<1.5;
 function goose(path,t){
- if(path.cat){const k=t%300,up=k>=180;return{x:path.cat[0]+.5,y:path.cat[1]+.5,d:0,walk:0,sight:up?2.8:.01,look:2.8,half:Math.PI,nap:up?0:k>140?1:2}}
+ if(path.cat){const nap=path.lazy?270:180,k=t%(nap+(path.lazy?90:120)),up=k>=nap;return{x:path.cat[0]+.5,y:path.cat[1]+.5,d:0,walk:0,sight:up?2.8:.01,look:2.8,half:Math.PI,nap:up?0:k>nap-40?1:2}}
  if(path.stare!=null)return{x:path.owl[0]+.5,y:path.owl[1]+.5,d:path.stare,walk:0,sight:6,half:.38};
- if(path.owl){const n=Math.floor(t/100),k=Math.max(0,t%100-70)/30;return{x:path.owl[0]+.5,y:path.owl[1]+.5,d:(n+k)*Math.PI/2,walk:0,sight:3.5,half:.38}}
- const v=1.8/HZ,turn=30,legs=path.map((a,i)=>{const b=path[(i+1)%path.length];return{a,b,n:Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/v),d:Math.atan2(b[1]-a[1],b[0]-a[0])}});
+ if(path.owl){const T=path.lazy?160:100,n=Math.floor(t/T),k=Math.max(0,t%T-T+30)/30;return{x:path.owl[0]+.5,y:path.owl[1]+.5,d:(n+k)*Math.PI/2,walk:0,sight:3.5,half:.38}}
+ const v=(path.zip?3.4:1.8)/HZ,turn=path.zip?18:30;const beat=path.zip||path,legs=path.legs??=beat.map((a,i)=>{const b=beat[(i+1)%beat.length];return{a,b,n:Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/v),d:Math.atan2(b[1]-a[1],b[0]-a[0])}});
  let k=t%legs.reduce((s,l)=>s+l.n+turn,0);
  for(let i=0;i<legs.length;i++){const l=legs[i];
   if(k<l.n)return{x:l.a[0]+.5+(l.b[0]-l.a[0])*k/l.n,y:l.a[1]+.5+(l.b[1]-l.a[1])*k/l.n,d:l.d,walk:1};
@@ -277,16 +519,16 @@ function goose(path,t){
   k-=turn}
 }
 function guardAt(p,g){
- if(!p.hound)return goose(p,g.t);
+ if(!p.hound){const o=goose(p,g.t);if((g.who==='skunk'&&Math.hypot(g.x-o.x,g.y-o.y)<WHIFF)||g.echoes.some(e=>{if(e.who!=='skunk')return;const[x,y]=echoAt(e,g.t);return Math.hypot(x-o.x,y-o.y)<WHIFF})){o.sight=.01;o.dizzy=1;if(o.look)o.look=.01}return o}
  const T=g.trail,[x,y]=T.length<TRAIL?[-9,-9]:T[0],[a,b]=T[Math.min(4,T.length-1)];
  return{x,y,d:Math.atan2(b-y,a-x),walk:0,sight:.01}
 }
 // feet are drawn a little below the runner's centre, so plates and cheese reach further up than down
 const reach=(x,y,p)=>Math.abs(x-p.x)<.66&&y-p.y>-.78&&y-p.y<.62;
 function newRun(lv,echoes,who='coon'){
- const L=LEVELS[lv],loot=[],plates=[];let s;
- L.map.forEach((r,y)=>[...r].forEach((c,x)=>{const o={x:x+.5,y:y+.5,c};if(c==='S')s=o;if(c==='L')loot.push(o);if('abch'.includes(c))plates.push(o)}));
- return{L,who,echoes,loot,plates,s,t:0,x:s.x,y:s.y,rec:[[s.x,s.y]],trail:[[s.x,s.y]],got:new Set,open:new Set,apart:new Set,end:L.time*HZ}
+ const L=LEVELS[lv],loot=[],plates=[],pipes=[];let s;
+ L.map.forEach((r,y)=>[...r].forEach((c,x)=>{const o={x:x+.5,y:y+.5,c};if(c==='S')s=o;if(c==='L')loot.push(o);if('abch'.includes(c))plates.push(o);if('12'.includes(c))pipes.push(o)}));
+ return{L,pipes,hounded:L.geese.some(p=>p.hound),who,echoes,loot,plates,s,t:0,x:s.x,y:s.y,rec:[[s.x,s.y]],trail:[[s.x,s.y]],got:new Set,open:new Set,apart:new Set,end:L.time*HZ}
 }
 const at=(g,x,y)=>g.L.map[Math.floor(y)]?.[Math.floor(x)]??'#';
 const solid=(g,x,y,who)=>{const c=at(g,x,y);return c==='#'||(c==='m'&&who!=='mouse')||(c==='w'&&who&&who!=='frog'&&who!=='bird')||('ABCH'.includes(c)&&!g.open.has(c.toLowerCase()))};
@@ -310,12 +552,14 @@ function step(g,dx,dy){
  if(X)g.x+=vx;
  if(!hits(g,g.x,g.y+y))g.y+=y;
  else{const d=gap(g,dy,dx,1);if(d!=null&&!hits(g,g.x+Math.max(-k,Math.min(k,d)),g.y))g.x+=Math.max(-k,Math.min(k,d))}
- {const[a,b]=g.trail.at(-1);if(Math.hypot(g.x-a,g.y-b)>=.1)g.trail=[...g.trail,[g.x,g.y]].slice(-TRAIL)}
- g.rec.push([+g.x.toFixed(3),+g.y.toFixed(3)]);
- const all=[[g.x,g.y,g.who],...g.echoes.map(e=>[...echoAt(e,g.t),e.who])];
- g.open=new Set(g.plates.filter(p=>all.some(([x,y,w])=>CREW[w].press.includes(p.c)&&reach(x,y,p))).map(p=>p.c));
- let ev='';
- g.loot.forEach((l,i)=>{if(!g.got.has(i)&&all.some(([x,y])=>reach(x,y,l))){g.got.add(i);ev='loot'}});
+ if(g.pipes.length){const q=g.pipes.find(q=>Math.abs(g.x-q.x)<.5&&Math.abs(g.y-q.y)<.5);if(!q)g.port=0;else if(!g.port&&Math.hypot(g.x-q.x,g.y-q.y)<.36){const o=g.pipes.find(o=>o!==q&&o.c===q.c);g.x=o.x;g.y=o.y;g.port=1}}
+ if(g.hounded){const[a,b]=g.trail.at(-1);if(Math.hypot(g.x-a,g.y-b)>=.1)g.trail=[...g.trail,[g.x,g.y]].slice(-TRAIL)}
+ if(g.rec)g.rec.push([Math.round(g.x*1e3)/1e3,Math.round(g.y*1e3)/1e3]);
+ // open, got and apart are replaced, never edited, so a copy of the run can share them
+ const E=g.echoes,near=(p,plate)=>{if((!plate||CREW[g.who].press.includes(p.c))&&reach(g.x,g.y,p))return true;for(const e of E)if(!plate||CREW[e.who].press.includes(p.c)){const q=echoAt(e,g.t);if(reach(q[0],q[1],p))return true}return false};
+ let ev='',open='';for(const p of g.plates)if(near(p,1))open+=p.c;
+ if(open!==g.openKey){g.openKey=open;g.open=new Set(open)}
+ g.loot.forEach((l,i)=>{if(!g.got.has(i)&&near(l)){g.got=new Set(g.got).add(i);ev='loot'}});
  {const c=at(g,g.x,g.y);if(g.who!=='tort'&&(c==='Z'||(c==='z'&&laserOn(g.t))))return'zap'}
  for(const p of g.L.geese){g.by=p;const o=guardAt(p,g),X=g.x-o.x,Y=g.y-o.y,r=Math.hypot(X,Y);
   if(r<.6)return'honk';
@@ -325,7 +569,7 @@ function step(g,dx,dy){
  const home=Math.hypot(g.x-g.s.x,g.y-g.s.y);
  if(g.got.size===g.loot.length&&home<.7)return'win';
  // an echo only counts once you have parted ways, so leaving the vent together is safe
- for(const[i,e]of g.echoes.entries()){const[x,y]=echoAt(e,g.t),r=Math.hypot(x-g.x,y-g.y);if(r>1.2)g.apart.add(i);else if(!g.L.soft&&g.t>GRACE&&r<.5&&home>1.5&&g.apart.has(i))return'bump'}
+ for(const[i,e]of g.echoes.entries()){const[x,y]=echoAt(e,g.t),r=Math.hypot(x-g.x,y-g.y);if(r>1.2){if(!g.apart.has(i))g.apart=new Set(g.apart).add(i)}else if(!g.L.soft&&g.t>GRACE&&r<.5&&home>1.5&&g.apart.has(i))return'bump'}
  return g.t>=g.end?'time':ev
 }
 /*ENDSIM*/
@@ -428,7 +672,19 @@ function hound(){return`<ellipse rx="29" ry="7" fill="#2b071355"/><g class="bod"
 <path d="M-8-62C-8-78 4-83 15-83S36-75 36-62Q50-62 50-52 48-42 32-41 10-36-2-44-8-52-8-62Z" fill="#c98448"/><path d="M22-60Q36-66 49-58 52-44 34-41 20-41 22-60Z" fill="#f4dcb8"/><ellipse cx="48" cy="-58" rx="6" ry="4.500" fill="#1b0d14"/><path d="M28-47q8 5 18-2" fill="none" stroke="#1b0d14" stroke-width="2.200" stroke-linecap="round"/><path d="M33-45q1 10 6 9t3-10Z" fill="#e5506a"/>
 <path d="M-6-72Q-22-70-20-46-17-32-8-36 2-46 3-66Z" fill="#7c4522"/><circle cx="14" cy="-63" r="5.500" fill="#fff"/><circle cx="28" cy="-65" r="5" fill="#fff"/><circle cx="16" cy="-62" r="2.800" fill="#1b0d14"/><circle cx="30" cy="-64" r="2.800" fill="#1b0d14"/><path d="M8-57q6 4 12 0M8-71l10 0M25-73l8 1" fill="none" stroke="#7c4522" stroke-width="2.600" stroke-linecap="round"/>
 <path d="M-7-76Q-6-97 14-97 34-96 34-79 14-86-7-76Z" fill="#1d3b8b"/><path d="M-8-75Q14-86 36-79l6 5Q14-80-8-70Z" fill="#12265c"/><path d="M15-95l2 4 4 0-3 3 1 4-4-2-4 2 1-4-3-3 4 0Z" fill="#ffd23f"/><path d="M-4-42Q10-34 24-40l1 7Q10-27-6-34Z" fill="#1d3b8b"/><circle cx="12" cy="-29" r="4.500" fill="#ffd23f"/></g>`}
-const ART={coon,mouse,bear,frog,cham,tort,bird},FACE={tort:'-18 -90 72 72',bird:'-22 -86 66 66',frog:'-32 -86 66 66',cham:'-34 -88 66 66',coon:'-32 -84 64 64',mouse:'-24 -64 56 56',bear:'-34 -100 72 72'};
+function skunk(c,echo){
+ const f=echo?c:'#35304a',d=echo?'#2b0713aa':'#1e1a2e',l=echo?'#ffffffb0':'#fff7f2',s=echo?'#fff':'#7ee081';
+ return`<ellipse rx="21" ry="6" fill="#2b071355"/><g class="bod"><g class="tail"><path d="M-10-12C-44-8-52-44-38-66-30-82-8-80-12-64-15-54-26-58-24-44-22-32-14-30-8-28Z" fill="${f}"/><path d="M-13-17C-38-16-44-46-33-64-26-75-14-74-15-66-20-62-30-60-28-44-26-28-16-26-10-24Z" fill="${l}"/></g>
+<g class="l1"><path d="M-11-12h9v10q0 3 5 3h-14Z" fill="${d}"/></g><g class="l2"><path d="M3-12h9v10q0 3 5 3H3Z" fill="${d}"/></g>
+<path d="M-15-10C-18-31-9-38 1-38S18-29 15-10Q0-2-15-10Z" fill="${f}"/><path d="M-2-9C-4-24 3-32 9-30Q17-22 13-10 5-5-2-9Z" fill="${l}"/>
+<path d="M-17-61q-3-14 8-13 7 2 7 8ZM14-66q3-9 11-6 6 5 0 13Z" fill="${d}"/><path d="M-20-52C-20-67-9-72 3-72S25-65 26-52 14-35 3-35-20-39-20-52Z" fill="${f}"/>
+<path d="M-3-72Q4-74 10-71 7-62 9-55L4-50-2-56Q0-64-3-72Z" fill="${l}"/><path d="M-13-43Q4-54 23-44 18-35 4-35-9-35-13-43Z" fill="${l}"/>
+<circle cx="-4" cy="-52" r="5.500" fill="#fff"/><circle cx="16" cy="-52" r="5.500" fill="#fff"/><circle cx="-2" cy="-52" r="2.800" fill="#1b0d14"/><circle cx="18" cy="-52" r="2.800" fill="#1b0d14"/><path d="M-10-60q5-4 10-1M12-61q5-3 9 1" fill="none" stroke="${d}" stroke-width="2.600" stroke-linecap="round"/>
+<ellipse cx="9" cy="-45" rx="3.600" ry="2.700" fill="#1b0d14"/><path d="M3-40q6 4 12-1" fill="none" stroke="#1b0d14" stroke-width="2" stroke-linecap="round"/>
+<path d="M-12-37Q2-28 16-36l1 7Q2-20-12-30Z" fill="${s}"/><path d="M-10-33l-9 5 7 3Z" fill="${s}"/></g>`}
+// Honk's cousin: helmet and roller skates
+function zip(){return duck().replace(/#1d3b8b/g,'#d8344f').replace(/#12265c/g,'#8f1f3d')+`<path d="M-11-3h17v4h-17ZM3-3h17v4H3Z" fill="#8f1f3d"/><g fill="#ffd23f" stroke="#2b0713" stroke-width="1.500"><circle cx="-7" cy="4" r="3.500"/><circle cx="2" cy="4" r="3.500"/><circle cx="8" cy="4" r="3.500"/><circle cx="16" cy="4" r="3.500"/></g>`}
+const ART={coon,mouse,bear,frog,cham,tort,bird,skunk},FACE={skunk:'-32 -84 64 64',tort:'-18 -90 72 72',bird:'-22 -86 66 66',frog:'-32 -86 66 66',cham:'-34 -88 66 66',coon:'-32 -84 64 64',mouse:'-24 -64 56 56',bear:'-34 -100 72 72'};
 function duck(){return`<ellipse rx="25" ry="6" fill="#2b071355"/><g class="bod">
 <g class="l1"><path d="M-9-14h5V-3h8v4H-9Z" fill="#f07b22"/></g><g class="l2"><path d="M5-14h5V-3h8v4H5Z" fill="#f07b22"/></g>
 <path d="M-36-34Q-26-32-20-38 0-46 16-34 24-16 6-9-22-6-36-34Z" fill="#fffaf6"/><path d="M-36-34Q-22-6 6-9 18-12 19-22 0-10-20-22-30-27-36-34Z" fill="#e3c7cc"/>
@@ -441,30 +697,128 @@ const cheese=(big='')=>`<g ${big}><ellipse cy="12" rx="22" ry="6" fill="#2b07135
 
 $('c1').innerHTML=coon();
 /* The guide: what each saved run should do (stand on a plate, or grab these cheeses), then who makes the getaway. */
-const PLAN=[[['coon','a']],[['coon','a'],['coon','b']],[['coon','a']],[['coon',[0,2]]],[['coon','a'],['coon','b']],[['coon','a'],['coon','b'],['coon','c']],[['coon','a'],'mouse'],[['bear','h'],['coon','b'],'mouse'],[['bear','h'],['coon','a'],['coon','b'],'mouse'],[['coon','a']],[['coon','a']],[['bear','h'],['coon','b']],[['coon','a']],[['bear','h'],['coon','a'],['coon','b'],'mouse'],[['bear','h'],['coon','b'],['coon','c']],
-[['coon','a'],'frog'],[['bear','h'],['frog','b'],'frog'],[['coon','a']],[['coon','a'],'cham'],[['coon','a'],['frog','b'],'frog'],[['bear','h'],['cham','b'],'mouse'],[['coon','a'],['cham','b'],'frog'],[['bear','h'],['coon','a'],['frog','b'],'frog'],[['bear','h'],['frog','c'],['cham','b'],'mouse'],
-[['coon','a'],'tort'],[['coon','a'],['tort','b']],[['coon','a'],'bird'],[['bear','h'],['coon','b'],'bird'],[['coon','a']],[['coon','a'],['frog','b']],[['bear','h'],['tort','b'],['coon','c'],'bird'],[['frog','a'],['tort','b'],['cham','c'],'bird']];
+const PLAN=[[['coon','a']],
+[['coon','a'],['coon','b']],
+[['coon','a']],
+[['coon',[0,2]]],
+[['coon','a']],
+[['coon','a']],
+[['coon','a'],['coon','b']],
+[['coon','a']],
+[['coon','a'],'mouse'],
+[['coon','a'],'tort'],
+[['coon','a'],'bird'],
+[['coon','a']],
+[['coon','a']],
+[['coon','a'],'frog'],
+[['bear','h'],['coon','b']],
+[['bear','h'],['frog','b'],'frog'],
+[['coon','a'],['tort','b']],
+[['coon','a'],['frog','b']],
+[['bear','h'],['coon','b'],'mouse'],
+[['bear','h'],['cham','b'],'mouse'],
+[['coon','a'],'cham'],
+[['coon','a'],['frog','b'],'frog'],
+[['coon','a'],['coon','b'],['coon','c']],
+[['bear','h'],['coon','a'],['frog','b'],'frog'],
+[['bear','h'],['tort','b'],['coon','c'],'bird'],
+[['bear','h'],['coon','b'],['coon','c']],
+[['bear','h'],['coon','b'],'bird'],
+[['bear','h'],['coon','a'],['coon','b'],'mouse'],
+[['bear','h'],['frog','c'],['cham','b'],'mouse'],
+[['bear','h'],['coon','a'],['coon','b'],'mouse'],
+[['frog','a'],['tort','b'],['cham','c'],'bird'],
+[['coon','a'],['cham','b'],'frog'],
+[['coon','a'],'coon'],
+[['coon','c'],['coon','b'],'coon'],
+[['coon','a'],['coon','c'],'coon'],
+[['coon','a'],'coon'],
+[['coon','a'],['coon','c'],['coon','b'],'coon'],
+[['coon','a'],'coon'],
+[['coon','a'],'coon'],
+[['coon','c'],'mouse'],
+[['coon','a'],'coon'],
+[['coon','a'],'coon'],
+[['coon','a'],['coon','b'],'coon'],
+[['coon','a'],'coon'],
+[['coon','a'],['coon','c'],['coon','b'],'coon'],
+[['coon','a'],'coon'],
+[['bear','h'],'mouse'],
+[['coon','c'],'mouse'],
+[['bear','h'],'mouse'],
+[['coon','c'],'coon'],
+[['skunk','b'],'skunk'],
+[['skunk','b'],['skunk','c'],'coon'],
+[['skunk','b'],'coon'],
+[['coon','a'],['skunk','b'],'coon'],
+[['coon','a'],['skunk','c'],['coon','b'],'coon'],
+[['skunk','b'],'frog'],
+[['skunk','c'],'coon'],
+[['skunk','a'],['skunk','b'],['bear','h'],'skunk'],
+[['bear','h'],['skunk','b'],['skunk','a'],'skunk'],
+[['skunk','a'],'coon'],
+[['bear','h'],'frog'],
+[['coon','a'],['coon','b'],'coon'],
+[['coon','b'],['coon','a'],'coon'],
+[['coon','a'],['coon','b'],'coon'],
+[['bear','h'],'frog'],
+[['coon','a'],'coon'],
+[['bear','h'],'frog'],
+[['coon','c'],'coon'],
+[['coon','b'],'coon'],
+[['coon','c'],'coon'],
+[['bear','h'],'cham'],
+[['coon','a'],'coon'],
+[['coon','c'],['skunk','a'],'coon'],
+[['coon','a'],['coon','b'],'coon'],
+[['coon','a'],'bird'],
+[['coon','c'],'coon'],
+[['coon','b'],['coon','a'],'coon'],
+[['bear','h'],'cham'],
+[['coon','c'],['coon','b'],'coon'],
+[['coon','b'],['coon','a'],'coon'],
+[['bear','h'],'cham'],
+[['coon','b'],['coon','a'],'coon'],
+[['coon','c'],'coon'],
+[['coon','a'],['coon','b'],['coon','c'],'coon'],
+[['coon','b'],['coon','a'],['coon',[0,1]],'coon'],
+[['coon','b'],['coon','c'],'coon'],
+[['coon','b'],'bird'],
+[['bear','h'],'mouse'],
+[['coon','b'],'coon'],
+[['coon','b'],'coon'],
+[['coon','b'],['coon','c'],'coon'],
+[['coon','b'],'mouse'],
+[['coon','b'],['coon','a'],'mouse'],
+[['coon','c'],['coon','a'],'mouse'],
+[['bear','h'],'cham'],
+[['coon','b'],'mouse'],
+[['coon','b'],'bird'],
+[['bear','h'],'frog'],
+[['coon','b'],['coon','a'],'coon'],
+[['coon','a'],['coon','b'],'mouse']];
 const PLATE={a:'blue',b:'yellow',c:'white',h:'big lilac'};
 // Shortest walk to a tile, minding one-way belts and only using doors a saved run holds open. Returns the next belt on the way.
 function nextBelt(o){
- if(who==='bird')return;
+ const fly=who==='bird';if(!/[<>^v12]/.test(g.L.map.join('')))return;
  const M=g.L.map,key=(x,y)=>y*16+x,sx=Math.floor(g.x),sy=Math.floor(g.y),from=new Map([[key(sx,sy),-1]]),q=[[sx,sy]],goal=key(Math.floor(o.x),Math.floor(o.y));
  const held=c=>echoes.some(e=>{const[x,y]=e.rec[e.rec.length-1],p=g.plates.find(p=>p.c===c);return CREW[e.who].press.includes(c)&&reach(x,y,p)});
  for(const[x,y]of q){if(key(x,y)===goal)break;
-  for(const[a,b]of Object.values(BELT)){const X=x+a,Y=y+b,c=M[Y]?.[X]??'#',k=key(X,Y),here=BELT[M[y][x]],there=BELT[c];
-   if(from.has(k)||c==='#'||(c==='m'&&who!=='mouse')||(c==='w'&&who!=='frog')||(c==='Z'&&who!=='tort')||('ABCH'.includes(c)&&!held(c.toLowerCase()))||(here&&here[0]===-a&&here[1]===-b)||(there&&there[0]===-a&&there[1]===-b))continue;
-   from.set(k,key(x,y));q.push([X,Y])}}
+  for(const[a,b]of Object.values(BELT)){const X=x+a,Y=y+b,c=M[Y]?.[X]??'#',k=key(X,Y),here=!fly&&BELT[M[y][x]],there=!fly&&BELT[c];
+   if(from.has(k)||c==='#'||(c==='m'&&who!=='mouse')||(c==='w'&&who!=='frog'&&!fly)||(c==='Z'&&who!=='tort')||('ABCH'.includes(c)&&!held(c.toLowerCase()))||(here&&here[0]===-a&&here[1]===-b)||(there&&there[0]===-a&&there[1]===-b))continue;
+   from.set(k,key(x,y));q.push([X,Y]);
+   if('12'.includes(c)){const o=g.pipes.find(o=>o.c===c&&(o.x!==X+.5||o.y!==Y+.5)),z=key(o.x-.5,o.y-.5);if(!from.has(z)){from.set(z,k);q.push([o.x-.5,o.y-.5])}}}}
  if(!from.has(goal))return;
  const path=[];for(let k=goal;k!==-1;k=from.get(k))path.unshift(k);
- const belt=k=>!!BELT[M[k>>4][k&15]],i=path.findIndex((k,i)=>i&&belt(k)&&!belt(path[i-1]));
- return i<0?undefined:{x:(path[i]&15)+.5,y:(path[i]>>4)+.5}
+ const kind=k=>'12'.includes(M[k>>4][k&15])?'pipe':!fly&&BELT[M[k>>4][k&15]]?'belt':'',i=path.findIndex((k,i)=>i&&kind(k)&&kind(k)!==kind(path[i-1])&&(kind(k)!=='pipe'||path.slice(i+1).length&&kind(path[i+1])==='pipe'));
+ return i<0?undefined:{x:(path[i]&15)+.5,y:(path[i]>>4)+.5,kind:kind(path[i])}
 }
 const stepDone=([,k])=>echoes.some(e=>Array.isArray(k)?k.every(i=>e.rec.some(([x,y])=>reach(x,y,g.loot[i]))):holds(e)===k);
 let listed='';
 function steps(){
  const on=helpOn();$('steps').hidden=!on;if(!on)return;
  const P=PLAN[lv].filter(Array.isArray),last=PLAN[lv].find(x=>typeof x==='string')||'coon',ok=P.map(stepDone),now=mode==='won'?-1:ok.includes(false)?ok.indexOf(false):P.length;
- const T=[...P.map(([w,k])=>Array.isArray(k)?`${CREW[w].name} grabs the two cheeses on the left. Save the run.`:`${CREW[w].name} stands on the ${PLATE[k]} plate. Save the run there.`),`${CREW[last].name} gets the ${lv===3?'other ':''}cheese and goes back to the exit.`];
+ const T=[...P.map(([w,k])=>Array.isArray(k)?`${CREW[w].name} grabs ${k.length>1?'these '+k.length+' cheeses':'the cheese under the arrow'}. Save the run there.`:`${CREW[w].name} stands on the ${PLATE[k]} plate. Save the run there.`),`${CREW[last].name} gets the ${P.some(x=>Array.isArray(x[1]))?'rest of the ':''}cheese and goes back to the exit.`];
  const h=`<ol>${T.map((t,i)=>`<li class="${ok[i]||now<0?'ok':i===now?'now':''}"${i===now?' aria-current="step"':''}>${t}${ok[i]||now<0?' <b>Done</b>':''}</li>`).join('')}</ol><p><b>Tip:</b> ${LEVELS[lv].hint}</p>`;
  if(h!==listed)$('steps').innerHTML=listed=h
 }
@@ -476,19 +830,19 @@ function coach(){
  if(todo.length>LEVELS[lv].max-echoes.length)return{text:'That saved run isn’t helping. Press “Undo last run” and try it again.',btn:'undo'};
  if(todo.length){const[w,k]=todo.find(([w,k])=>w===who&&!Array.isArray(k)&&reach(...me,plate(k)))||todo[0];
   if(who!==w)return swap(w);
-  if(Array.isArray(k)){const i=k.find(i=>!g.got.has(i));return i==null?{text:'Good. Press “Save run and rewind”. Your past self will grab those again for you.',btn:'rewind'}:{text:'Grab the two cheeses on the left. You don’t need to come back.',at:g.loot[i]}}
+  if(Array.isArray(k)){const i=k.find(i=>!g.got.has(i));return i==null?{text:'Good. Press “Save run and rewind”. Your past self will grab those again for you.',btn:'rewind'}:{text:`${CREW[w].name}: grab the cheese under the arrow. You don’t need to come back.`,at:g.loot[i]}}
   if(reach(...me,plate(k)))return{text:`The ${PLATE[k]} door is open, but it shuts if you step off. Stay here and press “Save run and rewind”.`,btn:'rewind'};
   return{text:`${CREW[w].name}: walk onto the ${PLATE[k]} plate. It opens the ${PLATE[k]} door.${shut.length?' '+wait:''}`,at:plate(k)}}
  if(who!==last)return swap(last);
- const i=g.loot.findIndex((_,i)=>!g.got.has(i)&&!(lv===3&&[0,2].includes(i)));
- if(i>=0)return{text:lv===3?'Your past self is taking the left side. You take the right.':shut.length?`${wait} Then go and get the cheese.`:`Your past ${echoes.length>1?'selves hold the doors':'self holds the door'} now. Go and get the cheese!`,at:g.loot[i]};
+ const i=g.loot.findIndex((_,i)=>!g.got.has(i)&&!plan.some(([,k])=>Array.isArray(k)&&k.includes(i)));
+ if(i>=0)return{text:shut.length?`${wait} Then go and get the cheese.`:plan.some(([,k])=>Array.isArray(k))?'Your past self is fetching some of the cheese. You get this one!':`Your past ${echoes.length>1?'selves hold the doors':'self holds the door'} now. Go and get the cheese!`,at:g.loot[i]};
  return{text:g.L.geese.some(p=>p.hound)?'Got it! Walk a loop so Biscuit isn’t behind you, then go to the exit.':'Got it! Run back to the exit.',at:g.s}
 }
-const helped={},helpOn=()=>helped[lv]??[0,1,6,7,9,10,11,15,17,18,24,26,28].includes(lv);let msg='';
+const helped={},helpOn=()=>helped[lv]??!!LEVELS[lv].help;let msg='';
 function guide(){
  steps();
- const c=helpOn()&&mode!=='won'&&mode!=='fail'?coach():{},belt=c.at&&lv>8&&nextBelt(c.at);
- let t=belt?c.text+' Take the belt under the arrow.':c.text||msg;
+ const c=helpOn()&&mode!=='won'&&mode!=='fail'?coach():{},belt=c.at&&nextBelt(c.at);
+ let t=belt?c.text+` Take the ${belt.kind} under the arrow.`:c.text||msg;
  if(mode==='ready'&&lv<2&&!echoes.length)t+=document.body.classList.contains('touch')?' Hold the arrows to walk. Slide between two for a diagonal.':' Use the arrow keys, or drag on the room and Bandit walks that way until you let go.';
  if(mode==='ready'&&lv===2)t+=' From this room on, bumping into a past self ends the run.';
  if(mode==='run'&&g.t<g.warn)t='You’re not on a plate, so this run won’t hold a door. Save again if you’re sure.';
@@ -501,13 +855,14 @@ function guide(){
  $('help').textContent=helpOn()?'Hide steps':'Show me how'
 }
 $('c2').innerHTML=`<g transform="translate(-34 0) scale(.72)">${coon(HUE[0],1)}</g><g transform="translate(38 0) scale(.72)">${coon(HUE[2],1)}</g><g transform="translate(2 4) scale(.86)">${coon(HUE[1],1)}</g>`;
-$('c3').innerHTML=duck();$('c4').innerHTML=mouse();$('c5').innerHTML=bear();$('c6').innerHTML=owl();$('c7').innerHTML=frog();$('c8').innerHTML=cham();$('c9').innerHTML=cat();$('c10').innerHTML=tort();$('c11').innerHTML=bird();$('c12').innerHTML=hound();
+$('c3').innerHTML=duck();$('c4').innerHTML=mouse();$('c5').innerHTML=bear();$('c6').innerHTML=owl();$('c7').innerHTML=frog();$('c8').innerHTML=cham();$('c9').innerHTML=cat();$('c10').innerHTML=tort();$('c11').innerHTML=bird();$('c12').innerHTML=hound();$('c13').innerHTML=skunk();$('c14').innerHTML=zip();
+for(const e of document.querySelectorAll('[data-join]')){const k=e.dataset.join;e.textContent=1+LEVELS.findIndex(l=>l.crew?.includes(k)||l.geese.some(p=>p[k]))}
 
 let store={};try{store=JSON.parse(localStorage.echoHeist||'{}')}catch{}
-const best=store.best||{};let quiet=!!store.quiet,calm=store.calm??matchMedia('(prefers-reduced-motion:reduce)').matches,lv=0,echoes=[],g,mode='ready',els,who='coon';
+const slot=i=>LEVELS.findIndex(l=>l.id===+i),best={};for(const[i,v]of Object.entries(store.best||{}))if(slot(i)>=0)best[slot(i)]=v;let quiet=!!store.quiet,calm=store.calm??matchMedia('(prefers-reduced-motion:reduce)').matches,lv=0,echoes=[],g,mode='ready',els,who='coon';
 // add ?test to the address to open every room without touching saved progress
 const TEST=new URLSearchParams(location.search).has('test');
-const save=()=>{if(TEST)return;try{localStorage.echoHeist=JSON.stringify({best,quiet,calm,run:echoes.length&&mode!=='won'?{lv,echoes}:null})}catch{}};
+const save=()=>{if(TEST)return;try{localStorage.echoHeist=JSON.stringify({best:Object.fromEntries(Object.entries(best).map(([i,v])=>[LEVELS[i].id,v])),quiet,calm,run:echoes.length&&mode!=='won'?{lv:LEVELS[lv].id,echoes}:null})}catch{}};
 const locked=i=>!TEST&&best[i]==null&&i>openTo(); // every room before it must be cracked first
 const crewOf=i=>LEVELS[i].crew||['coon'];
 const openTo=()=>{let n=0;while(best[n]!=null&&n<LEVELS.length-1)n++;return n};
@@ -532,7 +887,8 @@ function buildRoom(){
   if('ABCH'.includes(c)){const k=c.toLowerCase();th+=g0+` data-d="${k}"><path d="M-32-32h64v64h-64Z" fill="#2b071340"/><g class="leaf"><path d="M-32-32h64v64h-64Z" fill="#3d0a1b"/><path d="M-27-28h54V28h-54Z" fill="${DOOR[k]}"/><path d="M0-28V28" stroke="#2b0713" stroke-width="3"/><circle r="17" fill="#3d0a1b"/><g fill="${DOOR[k]}">${SHAPE[k]}</g></g></g>`}
   if(c==='z')th+=g0+` class="z"><path class="beam" d="M0-32V32" stroke="#ff1f3d" stroke-width="9"/><path class="beam" d="M0-32V32" stroke="#fff" stroke-width="2.5"/><path d="M-8-32h16v8h-16ZM-8 24h16v8h-16Z" fill="#2b0713"/></g>`;
   if(c==='Z')th+=g0+`><path d="M-9-32V32M9-32V32" stroke="#ff1f3d" stroke-width="9"/><path d="M-9-32V32M9-32V32" stroke="#fff" stroke-width="2.5"/><path d="M-18-32h36v8h-36ZM-18 24h36v8h-36Z" fill="#2b0713"/></g>`;
-  if(c==='L')th+=g0+` class="loot">${cheese([5,14,23,31].includes(lv)?'transform="scale(1.35)"':'')}</g>`}));
+  if('12'.includes(c))h+=`<g transform="translate(${X+32} ${Y+32})"><circle r="29" fill="#2b0713"/><circle r="24" fill="none" stroke="${c==='1'?'#ff9f3d':'#c59bff'}" stroke-width="9"/><circle r="17" fill="#1b0d14"/><path d="M-7-3L0 5 7-3M-7-11L0-3 7-11" fill="none" stroke="${c==='1'?'#ff9f3d':'#c59bff'}" stroke-width="4" stroke-linecap="round"/></g>`;
+  if(c==='L')th+=g0+` class="loot">${cheese(LEVELS[lv].big?'transform="scale(1.35)"':'')}</g>`}));
  $('floor').innerHTML=h;$('things').innerHTML=th;
  $('board').setAttribute('aria-label',`Room ${lv+1}, ${LEVELS[lv].name}, seen from above`)
 }
@@ -543,7 +899,7 @@ const hue=(e,i)=>DOOR[holds(e)]||HUE[i],badge=(e,at)=>{const c=holds(e);return c
 function mk(html){const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.innerHTML=html;const q=s=>e.querySelector(s);return{e,l1:q('.l1'),l2:q('.l2'),bod:q('.bod'),x:0,y:0,face:1,ph:0}}
 function begin(note){
  if(!crewOf(lv).includes(who))who=crewOf(lv)[0];g=newRun(lv,echoes,who);mode='ready';$('live').textContent='';$('win').hidden=true;drop();$('stop').disabled=false;if(screen==='game')$('board').focus({preventScroll:true});
- els={ech:echoes.map((e,i)=>mk(ART[e.who](hue(e,i),1)+badge(e,'translate(0 -112)'))),geese:LEVELS[lv].geese.map(p=>mk(p.owl?owl():p.cat?cat():p.hound?hound():duck())),me:mk(ART[who]())};
+ els={ech:echoes.map((e,i)=>mk(ART[e.who](hue(e,i),1)+badge(e,'translate(0 -112)'))),geese:LEVELS[lv].geese.map(p=>mk(p.owl?owl():p.cat?cat():p.hound?hound():p.zip?zip():duck())),me:mk(ART[who]())};
  els.ech.forEach(a=>a.e.setAttribute('opacity','.78'));
  $('actors').replaceChildren(...[...els.ech,...els.geese,els.me].map(a=>a.e));
  $('cones').innerHTML=LEVELS[lv].geese.map(()=>'<path fill="#fff3a8" opacity=".6"/>').join('');
@@ -569,7 +925,7 @@ function draw(){
  guide();
  const L=g.L;
  els.ech.forEach((a,i)=>pose(a,...echoAt(echoes[i],g.t)));pose(els.me,g.x,g.y);
- els.geese.forEach((a,i)=>{const o=guardAt(L.geese[i],g),hf=o.half||HALF,c=Math.cos(o.d);pose(a,o.x,o.y,o.walk,c>.2?1:c<-.2?-1:0);
+ els.geese.forEach((a,i)=>{const o=guardAt(L.geese[i],g),hf=o.half||HALF,c=Math.cos(o.d);pose(a,o.x,o.y,o.walk,c>.2?1:c<-.2?-1:0);if(!a.puff){a.puff=mk(`<g fill="#a6ef9b" opacity=".8"><circle cx="-14" cy="-92" r="9"/><circle cx="2" cy="-99" r="12"/><circle cx="17" cy="-91" r="9"/></g>`).e;a.e.append(a.puff)}a.puff.setAttribute('visibility',o.dizzy?'visible':'hidden');
   let p=`M${o.x*T} ${o.y*T}`;for(let k=0;k<=(o.look?48:16);k++){const q=o.d-hf+2*hf*k/(o.look?48:16),r=ray(g,o.x,o.y,q,o.look||o.sight||SIGHT);p+=`L${((o.x+Math.cos(q)*r)*T).toFixed(1)} ${((o.y+Math.sin(q)*r)*T).toFixed(1)}`}
   const cone=$('cones').children[i];cone.setAttribute('d',p+'Z');if(L.geese[i].hound){for(const[k,v]of Object.entries({d:'M'+g.trail.map(([x,y])=>`${(x*T).toFixed(0)} ${(y*T+16).toFixed(0)}`).join('L'),fill:'none',stroke:'#7c4522','stroke-width':7,'stroke-dasharray':'2 15','stroke-linecap':'round'}))cone.setAttribute(k,v)}
   if(o.look){cone.setAttribute('opacity',[.6,.34,.13][o.nap]);a.e.querySelector('.awake').setAttribute('visibility',o.nap?'hidden':'visible');a.e.querySelector('.asleep').setAttribute('visibility',o.nap?'visible':'hidden')}});
@@ -618,6 +974,8 @@ function finish(){
  $('rewind').disabled=$('undo').disabled=true;guide();$('say').textContent='Every cheese taken.';tell(`Room cleared in ${s} seconds`)
 }
 /* Screens: home, game, end */
+// first room of each chapter; rooms get harder through a chapter, then the next one opens a little easier
+const CHAPTERS=[[1,'First night'],[11,'The crew arrives'],[21,'Opening hours'],[33,'Down the pipes'],[41,'Skating lessons'],[51,'A bit of a whiff'],[61,'Moving day'],[71,'Lights out'],[81,'High security'],[91,'The great cheese robbery']];
 let screen='home';
 const total=()=>LEVELS.reduce((s,_,i)=>s+(best[i]||0),0).toFixed(1),done=()=>LEVELS.filter((_,i)=>best[i]!=null).length;
 function show(to){
@@ -631,7 +989,9 @@ function home(){
  $('play').textContent=mid||n?all&&!mid?'Play again':`Continue: room ${i+1}`:'Play';
  $('play').onclick=()=>{if(mid){show('game');begin('Welcome back. The runs you saved are still here.')}else load(i)};
  $('tally').textContent=TEST?'Test mode: every room is open, and nothing is saved.':n?`${n} of ${LEVELS.length} rooms robbed, ${total()} seconds in all.`:'Crack a room to unlock the next one.';
- $('rooms').innerHTML=LEVELS.map((l,k)=>`<button data-i="${k}" class="${k===i?'up':best[k]!=null?'done':''}" ${locked(k)?'disabled':''}><b>${locked(k)?'<svg viewBox="0 0 24 28" width="24" height="28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M2 12h20v14H2Z" fill="currentColor"/><circle cx="12" cy="19" r="2.6" fill="#340817"/></svg>':k+1}</b><span>${locked(k)?`Room ${k+1}`:l.name}<small>${best[k]!=null?`Best ${best[k]} s`:locked(k)?k===i+1||k===openTo()+1?`Crack room ${k} first`:'Locked':'Ready'}</small></span></button>`).join('');
+ const tile=(l,k)=>`<button data-i="${k}" class="${k===i?'up':best[k]!=null?'done':''}" ${locked(k)?'disabled':''}><b>${locked(k)?'<svg viewBox="0 0 24 28" width="24" height="28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M2 12h20v14H2Z" fill="currentColor"/><circle cx="12" cy="19" r="2.6" fill="#340817"/></svg>':k+1}</b><span>${locked(k)?`Room ${k+1}`:l.name}<small>${best[k]!=null?`Best ${best[k]} s`:locked(k)?k===i+1||k===openTo()+1?`Crack room ${k} first`:'Locked':'Ready'}</small></span></button>`;
+ $('rooms').innerHTML=CHAPTERS.map(([from,name],c)=>{const to=CHAPTERS[c+1]?.[0]??LEVELS.length+1,ks=LEVELS.map((_,k)=>k).slice(from-1,to-1),d=ks.filter(k=>best[k]!=null).length;
+  return ks.length?`<details name="chapter" ${ks.includes(i)?'open':''}><summary><h3>${name}<br><small>Rooms ${from} to ${to-1}</small></h3><i>${d===ks.length?'All cracked':`${d} of ${ks.length}`}</i></summary><div class="grid">${ks.map(k=>tile(LEVELS[k],k)).join('')}</div></details>`:''}).join('');
  $('wipe').hidden=!n;$('wipe').textContent='Erase my progress'
 }
 $('wipe').onclick=()=>{const b=$('wipe');if(b.textContent==='Erase my progress'){b.textContent='Press again to erase all times';return}for(const k in best)delete best[k];echoes=[];lv=0;save();home()};
@@ -711,7 +1071,7 @@ function tick(){
  if(g.open.size!==was)beep([g.open.size>was?330:220,.06]);
  if(ev==='loot'){beep([660],[880]);const n=g.loot.length-g.got.size;tell(n?`Cheese grabbed, ${n} to go`:'All the cheese grabbed. Get to the exit')}
  if(ev==='win')finish();
- if(ev==='honk'){const b=g.by,[t,tip,art]=b.hound?['Woof! Caught','He walks where you walked. Make a loop before you turn back.',hound()]:b.cat?['Hiss! Spotted','Cross while Whiskers is snoring, and never touch him.',cat()]:b.owl?['Hoot! Spotted',b.stare!=null?'He never looks away. Send Cleo, or stay out of the beam.':'Move just after the beam swings past.',owl()]:['Honk! Spotted',lv===5?'Geese swing their torch round as they turn, and see through open doors. Wait in a corner until both look away.':'Stay behind the guard, out of the torchlight.',duck()];beep([240,.2,'sawtooth'],[180,.3,'sawtooth']);fail(t,tip,art)}
+ if(ev==='honk'){const b=g.by,[t,tip,art]=b.zip?['Zoom! Spotted','Sergeant Zip is quick, but skates the same loop every time. Go just after he passes.',zip()]:b.hound?['Woof! Caught','He walks where you walked. Make a loop before you turn back.',hound()]:b.cat?['Hiss! Spotted','Cross while Whiskers is snoring, and never touch him.',cat()]:b.owl?['Hoot! Spotted',b.stare!=null?'He never looks away. Send Cleo, or stay out of the beam.':'Move just after the beam swings past.',owl()]:['Honk! Spotted',LEVELS[lv].id===5?'Geese swing their torch round as they turn, and see through open doors. Wait in a corner until both look away.':'Stay behind the guard, out of the torchlight.',duck()];beep([240,.2,'sawtooth'],[180,.3,'sawtooth']);fail(t,tip,art)}
  if(ev==='zap'){beep([900,.2,'sawtooth'],[90,.3,'sawtooth']);fail('Zapped!','Wait for the beam to go dark, then cross.',ART[who]())}
  if(ev==='bump'){beep([400,.2,'triangle'],[410,.3,'triangle']);fail('Paradox!','You ran into your own past. Keep your distance.',ART[who](HUE[0],1))}
  if(ev==='time'){beep([300],[220,.3]);fail('Out of time',echoes.length<LEVELS[lv].max?(useful()?'This run is worth keeping. Save it, or try again.':'Nobody was on a plate. Try again and finish on one.'):'Try again, or undo your last run and change the plan.',ART[who](),1)}
@@ -719,9 +1079,10 @@ function tick(){
 let prev=0,acc=0;
 function frame(n){acc+=Math.max(0,Math.min(100,n-prev));prev=n;let moved=0;while(acc>=1000/HZ){acc-=1000/HZ;tick();moved=1}if(moved&&screen==='game'&&mode!=='won')draw();requestAnimationFrame(frame)}
 function start(d){
- if(!d&&!TEST){const v=store.run;if(LEVELS[v?.lv]&&!locked(v.lv)&&Array.isArray(v.echoes)&&v.echoes.length<=LEVELS[v.lv].max&&v.echoes.every(e=>CREW[e?.who]&&Array.isArray(e.rec)&&e.rec.length))d={lv:v.lv,echoes:v.echoes}}
+ if(d)d={...d,lv:slot(d.id??d.lv)};
+ if(!d&&!TEST){const v=store.run&&{...store.run,lv:slot(store.run.lv)};if(LEVELS[v?.lv]&&!locked(v.lv)&&Array.isArray(v.echoes)&&v.echoes.length<=LEVELS[v.lv].max&&v.echoes.every(e=>CREW[e?.who]&&Array.isArray(e.rec)&&e.rec.length))d={lv:v.lv,echoes:v.echoes}}
  lv=LEVELS[d?.lv]?d.lv:openTo();echoes=(Array.isArray(d?.echoes)?d.echoes:[]).map(e=>Array.isArray(e)?{who:'coon',rec:e}:e);who=CREW[d?.who]?d.who:'coon';buildRoom();begin();show(['game','end'].includes(d?.screen)?d.screen:'home');requestAnimationFrame(n=>{prev=n;frame(n)})}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({lv,echoes,who,screen}));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({lv,id:LEVELS[lv].id,echoes,who,screen}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>
