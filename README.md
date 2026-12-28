@@ -4,7 +4,7 @@ A puzzle-stealth game for the browser. Rob a cheese museum in short time loops: 
 
 ## Play
 
-Open `index.html` in a browser. The whole game is in that one file, with nothing to install or build.
+Open `index.html` in a browser. The whole game is in that one file, with its fonts and icons beside it. There is nothing to build.
 
 ## Controls
 
@@ -19,6 +19,10 @@ Open `index.html` in a browser. The whole game is in that one file, with nothing
 | P or Esc | Pause and resume |
 
 Best times are saved in the browser you play in.
+
+## On a phone
+
+The website can be added to the home screen and played offline. On Android, press "Put it on my phone". On iPhone, the same button shows the Safari steps and carries finished rooms over to the home screen app. `sw.js` keeps a copy for offline play; the page is always fetched fresh when there is a connection.
 
 ## Testing
 

@@ -5,8 +5,17 @@
 <title>Cheese Crew</title>
 <meta name="claude:search" content="A browser puzzle-stealth game called Cheese Crew. You run a crew robbing a cheese museum in short time loops: a raccoon, a mouse who fits through holes, a strong bear, a swimming frog, a chameleon guards can't see, a laser-proof tortoise, a flying magpie and a skunk whose smell blinds guards. Each past run replays as a coloured past self that holds doors open or grabs cheese. Goose, owl, cat and bloodhound guards keep watch, with conveyor belts and pipes to ride. 100 rooms in ten chapters get harder step by step and unlock one by one, with saved best times, a try again screen and a finale. Hand-drawn SVG characters, a crimson and pink museum, keyboard or touch controls. Similar to time-clone co-op puzzle games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
+<meta name="theme-color" content="#4a0f22">
+<meta name="description" content="A free puzzle game: rob the cheese museum with the only crew you can trust, your own past selves.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cheese Crew">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
 <style>
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlby-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;src:url(fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+#howto{max-width:34rem;margin:14px 0 0;padding:14px 18px;border-radius:12px;background:var(--deep)}#howto ol{margin:8px 0;padding-left:1.3em}#howto p{margin:0}
 :root{color-scheme:dark;--wine:#4a0f22;--deep:#340817;--rose:#ee9a9b;--pale:#ffe4df;--cheese:#ffd23f;--ink:#2b0713}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--wine);color:var(--pale);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
@@ -136,14 +145,14 @@ body:not(.calm) .walk3{animation:walk3 5s infinite ease-in-out}
 @keyframes shut2{0%,21%{opacity:1}23%,95%{opacity:0}97%,100%{opacity:1}}
 @keyframes walk2b{0%,32%{transform:none}70%,90%{transform:translateX(112px)}95%{transform:translateX(112px);opacity:1}96%{transform:translateX(112px);opacity:0}97%{transform:none;opacity:0}100%{opacity:1}}
 @keyframes walk3{0%,14%{transform:none;opacity:1}72%,88%{transform:translateX(-128px);opacity:1}93%{transform:translateX(-128px);opacity:0}95%{transform:none;opacity:0}100%{opacity:1}}
-@media(orientation:landscape){.touch main{width:min(100% - 336px,max(280px,calc((100svh - 128px)*1.6)));padding-block:8px 20px}.touch header{margin-bottom:6px}.touch #dpad{position:fixed;right:10px;bottom:20px}.touch #saver{position:fixed;left:10px;bottom:20px;width:148px}.touch #say{position:fixed;left:10px;top:12px;width:148px;margin:0;font-size:14px;line-height:1.35}}
+@media(orientation:landscape){.touch main{width:min(100% - 336px,max(280px,calc((100svh - 128px)*1.6)));padding-block:8px 20px}.touch header{margin-bottom:6px}.touch header h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.touch #dpad{position:fixed;right:10px;bottom:20px}.touch #saver{position:fixed;left:10px;bottom:20px;width:148px}.touch #say{position:fixed;left:10px;top:12px;width:148px;margin:0;font-size:14px;line-height:1.35}}
 body:not(.calm) .hop{animation:hop .5s infinite alternate ease-in-out}@keyframes hop{to{transform:translateY(-9px)}}body:not(.calm) .roll{animation:roll .42s infinite linear}@keyframes roll{to{transform:translateX(32px)}}
 </style>
 </head>
 <body>
 <div id="home">
 <section id="hero"><div><div><h1>Cheese Crew</h1><p>Rob the cheese museum with the only crew you can trust: your own past selves.</p>
-<div class="row"><button id="play" class="go">Play</button><button class="mute" aria-pressed="false">Sound on</button><button id="calm">Motion on</button></div></div>
+<div class="row"><button id="play" class="go">Play</button><button class="mute" aria-pressed="false">Sound on</button><button id="calm">Motion on</button><button id="install" aria-expanded="false" aria-controls="howto" hidden>Put it on my phone</button></div><div id="howto" hidden></div></div>
 <svg id="poster" viewBox="0 0 700 520" role="img" aria-label="Bandit the raccoon, Pip the mouse, Mabel the bear, Lily the frog and Cleo the chameleon in front of a giant cheese, with a goose guard shining a torch"></svg></div></section>
 <section id="pick" class="band"><div><h2>Pick a room</h2><p id="tally"></p><nav id="rooms" aria-label="Rooms"></nav><button id="wipe">Erase my progress</button></div></section>
 <section id="how" class="band"><div><h2>How a heist works</h2><ol>
@@ -859,10 +868,15 @@ $('c3').innerHTML=duck();$('c4').innerHTML=mouse();$('c5').innerHTML=bear();$('c
 for(const e of document.querySelectorAll('[data-join]')){const k=e.dataset.join;e.textContent=1+LEVELS.findIndex(l=>l.crew?.includes(k)||l.geese.some(p=>p[k]))}
 
 let store={};try{store=JSON.parse(localStorage.echoHeist||'{}')}catch{}
+/* Home screen app. On iPhone the app keeps its own storage, apart from Safari, so finished rooms travel in the address (#p=id.tenths_...) and are read once, only inside the app. */
+const SITE=/(^|\.)github\.io$|^localhost$/.test(location.hostname),IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,INAPP=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const pack=b=>Object.entries(b).map(([i,v])=>i+'.'+Math.round(v*10)).join('_');
+if(INAPP&&/^#p=[\d._]+$/.test(location.hash)&&store.moved!==location.hash){const b={...store.best};for(const q of location.hash.slice(3).split('_')){const[i,v]=q.split('.').map(Number);if(LEVELS.some(l=>l.id===i)&&v>0&&v<600)b[i]=Math.min(b[i]??1e9,v/10)}
+ store={...store,best:b,moved:location.hash};try{localStorage.echoHeist=JSON.stringify(store)}catch{}}
 const slot=i=>LEVELS.findIndex(l=>l.id===+i),best={};for(const[i,v]of Object.entries(store.best||{}))if(slot(i)>=0)best[slot(i)]=v;let quiet=!!store.quiet,calm=store.calm??matchMedia('(prefers-reduced-motion:reduce)').matches,lv=0,echoes=[],g,mode='ready',els,who='coon';
 // add ?test to the address to open every room without touching saved progress
 const TEST=new URLSearchParams(location.search).has('test');
-const save=()=>{if(TEST)return;try{localStorage.echoHeist=JSON.stringify({best:Object.fromEntries(Object.entries(best).map(([i,v])=>[LEVELS[i].id,v])),quiet,calm,run:echoes.length&&mode!=='won'?{lv:LEVELS[lv].id,echoes}:null})}catch{}};
+const save=()=>{if(TEST)return;try{localStorage.echoHeist=JSON.stringify({best:Object.fromEntries(Object.entries(best).map(([i,v])=>[LEVELS[i].id,v])),quiet,calm,moved:store.moved,run:echoes.length&&mode!=='won'?{lv:LEVELS[lv].id,echoes}:null})}catch{}};
 const locked=i=>!TEST&&best[i]==null&&i>openTo(); // every room before it must be cracked first
 const crewOf=i=>LEVELS[i].crew||['coon'];
 const openTo=()=>{let n=0;while(best[n]!=null&&n<LEVELS.length-1)n++;return n};
@@ -1082,6 +1096,16 @@ function start(d){
  if(d)d={...d,lv:slot(d.id??d.lv)};
  if(!d&&!TEST){const v=store.run&&{...store.run,lv:slot(store.run.lv)};if(LEVELS[v?.lv]&&!locked(v.lv)&&Array.isArray(v.echoes)&&v.echoes.length<=LEVELS[v.lv].max&&v.echoes.every(e=>CREW[e?.who]&&Array.isArray(e.rec)&&e.rec.length))d={lv:v.lv,echoes:v.echoes}}
  lv=LEVELS[d?.lv]?d.lv:openTo();echoes=(Array.isArray(d?.echoes)?d.echoes:[]).map(e=>Array.isArray(e)?{who:'coon',rec:e}:e);who=CREW[d?.who]?d.who:'coon';buildRoom();begin();show(['game','end'].includes(d?.screen)?d.screen:'home');requestAnimationFrame(n=>{prev=n;frame(n)})}
+if(SITE){
+ // iPhone saves the address on screen only when there is no manifest, and that address carries the progress
+ if(!IOS){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ let ask=null;const btn=$('install'),how=$('howto'),plain=location.pathname+location.search;
+ const open=on=>{how.hidden=!on;btn.setAttribute('aria-expanded',on);if(IOS&&!INAPP){const p=on&&!TEST?pack(Object.fromEntries(Object.entries(best).map(([i,v])=>[LEVELS[i].id,v]))):'';history.replaceState(null,'',plain+(p?'#p='+p:''))}};
+ if(IOS&&!INAPP){btn.hidden=false;how.innerHTML='<ol><li>In Safari, tap the Share button.</li><li>Choose “Add to Home Screen”, then “Add”.</li><li>Open Cheese Crew from your home screen.</li></ol><p>Keep these steps open while you add it, so your finished rooms come along. No “Add to Home Screen”? Open this page in Safari first.</p>'}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;btn.textContent=matchMedia('(pointer:coarse)').matches?'Put it on my phone':'Install the game';btn.hidden=false});
+ addEventListener('appinstalled',()=>{btn.hidden=true;open(false)});
+ btn.onclick=()=>{if(ask){ask.prompt();ask=null;btn.hidden=true}else open(how.hidden)}}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({lv,id:LEVELS[lv].id,echoes,who,screen}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
